@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assistant GUI gallery</title>
-<meta name="claude:search" content="A gallery of generative interfaces a personal assistant can reply with instead of plain text. Seventeen kinds of question each get their own animated card inside a chat, such as a lit Earth, a live city map, an exploded phone, a kitchen timer and a boarding pass. People type a question or tap one to watch the reply build itself.">
+<meta name="claude:search" content="A gallery of generative interfaces a personal assistant can reply with instead of plain text. Twenty-nine kinds of question each get their own animated card inside a chat. Work cards include an invoice, a spreadsheet, receipts, a contract and a project plan. Everyday cards include a lit Earth, a live city map and a kitchen timer. People type a question or tap one to watch the reply build itself.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&display=swap&text=%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Mono:wght@400;500&family=Mrs+Saint+Delafield&family=Newsreader:ital,wght@0,400;0,600;1,500&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="work.css">
 </head>
 <body>
 <header>
@@ -18,11 +20,19 @@
   <p id="note" aria-live="polite"></p>
   <div id="reel"></div>
   <button id="skip">Next question</button>
+  <nav><a href="#work">At work</a><a href="#life">Everyday life</a></nav>
 </header>
 <main>
-  <h2>Seventeen kinds of question</h2>
-  <p class="lead">Each one has its own interface. Tap another question and the same interface refills itself. Everything here is sample data.</p>
-  <div id="wall"></div>
+  <section id="work">
+    <h2>At work</h2>
+    <p class="lead">Twelve kinds of question from a working day. Tap another question and the same interface refills itself. Everything here is sample data.</p>
+    <div class="wall"></div>
+  </section>
+  <section id="life">
+    <h2>Everyday life</h2>
+    <p class="lead">Seventeen more, for everything outside work.</p>
+    <div class="wall"></div>
+  </section>
 </main>
 <script src="core.js"></script>
 <script src="gui/land.js"></script>
@@ -33,6 +43,9 @@
 <script src="gui/choose.js"></script>
 <script src="gui/body.js"></script>
 <script src="gui/things.js"></script>
+<script src="gui/paper.js"></script>
+<script src="gui/numbers.js"></script>
+<script src="gui/people.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
