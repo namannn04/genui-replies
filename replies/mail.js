@@ -1,0 +1,23 @@
+group('mail','Mail','Mail is longer and more formal, so the reply does the reading and leaves the decision.');
+{
+const D=['Hi Neha,\n\nPlease find the December invoice attached. Payment is due by 15 January.\n\nThanks,\nNaman','Hi Neha,\n\nHope you had a good weekend! The December invoice is attached, due by 15 January. Shout if anything looks off.\n\nThanks,\nNaman','Neha, December invoice attached. Due 15 January.\n\nNaman'];
+add({id:'mail.draft',job:'Approve',say:'Email Neha the December invoice',kw:'mail compose write attachment send',name:'Mail draft',when:'Use for any new mail. Recipient, subject and attachment stay visible above the text.',fields:'to, subject, body, tones[], attachments[]',
+html:`<div><div class="li"><span class="m">To</span><div><b>Neha Kulkarni</b> <span class="m">neha@example.com</span></div></div><div class="li"><span class="m">Subject</span><div><b>Invoice for December</b></div></div></div><textarea rows="7" aria-label="Mail text">${D[0]}</textarea><div class="row">${icon('file')}<span class="grow">invoice-december.pdf</span><span class="m">84 KB</span></div>${picks('tone',['Polite','Warm','Brief'])}${foot(btn('Send mail','p'))}`,
+init(r){on(r,'.pick',(b,i)=>$('textarea',r).value=D[i]);$('.foot .b',r).onclick=()=>later($('.foot',r),'Sending to Neha','Sent to Neha')}});
+
+const Q=[['Bank statement','Your December statement is ready.','Archive'],['Neha Kulkarni','Can we move the review to Thursday?','Reply'],['Shoe sale','Last day for 40% off.','Archive'],['Landlord','Rent agreement is up for renewal.','Later']];
+add({id:'mail.triage',job:'Choose',say:'Help me clear my inbox',kw:'mail email triage clean unread',name:'Inbox, one at a time',when:'Use for a pile of small decisions. One mail, three choices, with the likely one highlighted.',fields:'mails[{from, summary, suggested}]',
+html:`<div class="row"><b class="grow" data-n></b><span class="m" data-l></span></div><div class="bar"><i style="width:0"></i></div><div class="box" data-c style="min-height:92px"></div><div class="foot">${['Archive','Later','Reply'].map(x=>btn(x,'grow')).join('')}</div>`,
+init(r){let i=0;const log={Archive:0,Later:0,Reply:0},f=$('.foot',r),draw=()=>{$('.bar i',r).style.width=i/4*100+'%';
+if(i>3){$('[data-n]',r).textContent='Inbox clear';$('[data-l]',r).textContent='';$('[data-c]',r).innerHTML=`<p>${log.Archive} archived, ${log.Later} for later, ${log.Reply} to reply to.</p>`;f.innerHTML=btn('Start again','w');$('.b',f).onclick=()=>r.replaceWith(mount(REPLIES.find(x=>x.id==='mail.triage')));return}
+$('[data-n]',r).textContent=`Mail ${i+1} of 4`;$('[data-l]',r).textContent='Suggested: '+Q[i][2].toLowerCase();$('[data-c]',r).innerHTML=`<div class="in"><h4>${Q[i][0]}</h4><p>${Q[i][1]}</p></div>`;$$('.b',f).forEach(b=>b.classList.toggle('p',b.textContent===Q[i][2]))};
+on(r,'.foot .b',b=>{log[b.textContent]++;i++;draw()});draw()}});
+
+add({id:'mail.thread',job:'Know',say:'Summarise the office lease thread',kw:'mail email long summary conversation',name:'Long thread, short',when:'Use for threads with many people. Say where it stands, then who wants what.',fields:'subject, count, status, positions[{who, wants}], nextStep',
+html:`${top_(ic('mail'),'Office lease','23 mails, 4 people')}<p><b>It’s stuck on the deposit.</b> Everything else is agreed.</p><div>${[['Owner','Wants six months’ deposit'],['Priya, legal','Says three months is normal'],['Kabir','Fine with four, wants to close this week']].map((p,i)=>`<div class="li">${av(p[0],i)}<div><b>${p[0]}</b><p class="m">${p[1]}</p></div></div>`).join('')}</div><div data-f>${btn('Draft an offer of four months','p w')}</div>`,
+init(r){$('.b',r).onclick=()=>{$('[data-f]',r).innerHTML=`<p class="box in">“We can agree to a four-month deposit and sign this Friday.”</p><div class="foot" style="margin-top:12px">${btn('Send to all','p')}</div>`;$('.foot .b',r).onclick=()=>later($('.foot',r),'Sending to 4 people','Sent to 4 people')}}});
+
+add({id:'mail.followup',job:'Follow',say:'Who hasn’t replied to me?',kw:'mail email nudge waiting pending follow up',name:'Waiting for a reply',when:'Use to chase people. Order by how long it’s been, and nudge from the same row.',fields:'waiting[{who, about, days}]',
+html:`<h4>Three people owe you a reply</h4><div>${[['Rohan','Logo files',9],['Neha','Review date',4],['Studio Kala','Print quote',2]].map((p,i)=>`<div class="li"><div class="big num" style="flex:0 0 44px">${p[2]}</div><div><b>${p[0]}</b><p class="m">${p[1]}, days waiting</p></div><div style="flex:none">${btn('Nudge','s',`aria-label="Nudge ${p[0]}"`)}</div></div>`).join('')}</div>`,
+init(r){on(r,'.b',b=>{b.disabled=true;b.innerHTML=icon('check')+'Nudged'})}});
+}
