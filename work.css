@@ -1,5 +1,5 @@
 /* Cards for work */
-.in em,.in i{font-style:normal}.in button{background:none;padding:0}.in .pill{background:#0b0f1c;padding:10px 22px}
+.in em,.in i{font-style:normal}:where(.in) button{background:none;padding:0}.in .pill{background:#0b0f1c;padding:10px 22px}
 
 .inv .slot{position:absolute;left:18px;right:18px;top:14px;height:14px;border-radius:7px;background:linear-gradient(#0a1a66,#122a94);box-shadow:inset 0 2px 4px #0006,0 1px 0 #ffffff40}
 .feed{position:absolute;left:0;right:0;top:21px;bottom:0;clip-path:inset(0 0 -60px 0);pointer-events:none}.feed.free{clip-path:none}
@@ -62,5 +62,3 @@
 .fr svg{position:absolute;right:20px;top:18px;width:52px}.foil2{display:block;margin-top:44px;font:600 31px/1.1 "Newsreader",serif;letter-spacing:-.01em;background:linear-gradient(100deg,var(--e) 20%,#fff6df 42%,var(--e) 58%,#8a4a1c 80%) 50% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 -1px 0 #0006)}.fr span{display:block;font-size:13px;line-height:1.35;margin-top:7px}.fr em{position:absolute;right:22px;bottom:21px;font-size:12px;opacity:.85}.bk p{font:600 27px/1.25 "Caveat",cursive;transform:rotate(-3deg);text-align:center}.gl{position:absolute;inset:-20% 30%;background:linear-gradient(90deg,#fff0,#ffffff42,#fff0)}
 .ss{position:absolute;left:52px;right:52px;top:224px;height:22px;background:radial-gradient(closest-side,#3b250066,#3b250000);pointer-events:none}.who dl{position:absolute;left:24px;right:24px;top:258px;margin:0;display:grid;gap:12px;pointer-events:none}.who dt{font-size:14px;color:#6f6048}.who dd{margin:1px 0 0;font-size:17px;line-height:1.22;font-weight:500;letter-spacing:-.012em}
 
-nav{display:flex;gap:8px;margin-top:4px}nav a{color:inherit;text-decoration:none;font-weight:500;min-height:44px;padding:10px 20px;border-radius:24px}nav a:hover{background:light-dark(#0b0f1c14,#ffffff1c)}
-main section+section{margin-top:clamp(80px,10vw,140px)}main section>.lead{margin-top:16px}
