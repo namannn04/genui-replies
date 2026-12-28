@@ -1,0 +1,22 @@
+group('money','Money','Amounts are large, names are verified, and paying is never a single tap.');
+{
+add({id:'pay.confirm',job:'Approve',say:'Pay Ramesh 1,200 for the electrician work',kw:'upi pay money transfer send rupees',name:'Slide to pay',when:'Use for every payment. The verified name and account sit next to the amount.',fields:'to, verifiedName, handle, amount, from',
+html:`${top_(av('Ramesh',1),'Ramesh Electricals','Verified name, ramesh@examplebank')}<p class="big num" style="font-size:46px">₹1,200</p><p class="m">From savings, ending 4417</p><div data-f><label class="box" style="display:block;text-align:center;font-weight:600">Slide right to pay<input type="range" min="0" max="100" value="0" aria-label="Slide to pay 1,200 rupees"></label></div>`,
+init(r){const i=$('input',r);i.onchange=()=>{if(+i.value<95){i.value=0;return}$('[data-f]',r).innerHTML='<div class="status"><i class="spin"></i><span role="status">Paying</span></div>';setTimeout(()=>status($('[data-f]',r),'Paid ₹1,200 to Ramesh Electricals'),1300)}}});
+
+const N=['You','Riya','Dev','Sana'];
+add({id:'money.split',job:'Adjust',say:'Split the dinner bill four ways',kw:'share divide friends restaurant bill',name:'Bill split',when:'Use when a total is shared. Shares move by tapping, and the sum always matches.',fields:'total, people[{name, shares}], requestVia',
+html:`<div class="row"><h4 class="grow">Dinner</h4><span class="big num">₹3,240</span></div><div>${N.map((n,i)=>`<div class="li">${av(n,i)}<div><b>${n}</b><p class="m num" data-a></p></div><div class="step" style="flex:none">${btn(icon('minus'),'',`aria-label="Fewer shares for ${n}"`)}<output>1</output>${btn(icon('plus'),'',`aria-label="More shares for ${n}"`)}</div></div>`).join('')}</div><div class="foot">${btn('','p')}</div>`,
+init(r){const s=[1,1,1,1],f=$('.foot .b',r);let mine=0;const draw=()=>{const t=s.reduce((a,b)=>a+b),a=s.map(x=>Math.floor(3240*x/t));let rest=3240-a.reduce((x,y)=>x+y);for(let i=0;rest>0;i++)if(s[i]){a[i]++;rest--}$$('[data-a]',r).forEach((e,i)=>e.textContent=inr(a[i]));$$('output',r).forEach((e,i)=>e.textContent=s[i]);mine=3240-a[0];f.textContent=`Request ${inr(mine)} on WhatsApp`;f.disabled=!mine};
+on(r,'.step .b',(b,i)=>{const k=i>>1,v=s[k]+(i%2?1:-1);if(v<0||v>9||s.reduce((a,x)=>a+x)-s[k]+v<1)return;s[k]=v;draw()});f.onclick=()=>later($('.foot',r),'Sending requests',`Requested ${inr(mine)}`);draw()}});
+
+const W=[['1 to 7',2310],['8 to 14',3180],['15 to 21',2420],['22 to 28',3550]];
+add({id:'money.spend',job:'Know',say:'How much did I spend on food this month?',kw:'expense spending chart budget month',name:'Spending answer',when:'Use for “how much” questions. The number answers it, the bars explain it.',fields:'total, compare, buckets[{label, amount}], note',
+html:`<div><p class="big num">₹11,460</p><p class="m">on food in December, ₹1,660 more than November</p></div><div style="display:grid;gap:9px">${W.map(w=>`<div class="row n"><span class="m num" style="width:66px">${w[0]}</span><div class="bar grow" style="height:22px"><i style="width:${w[1]/35.5}%;${w[1]===3550?'':'background:light-dark(#ffb39d,#a8452c)'}"></i></div><b class="num" style="width:58px;text-align:right">${inr(w[1])}</b></div>`).join('')}</div><p>Last week was the highest, mostly three orders over Christmas.</p>`});
+
+const U=[['Video',649,'Last watched yesterday',1],['Gym app',499,'Not opened since October',0],['Cloud storage',130,'72% full',1],['Music',119,'Used daily',1]];
+add({id:'money.subscriptions',job:'Adjust',say:'Which subscriptions can I drop?',kw:'cancel monthly recurring save',name:'Subscriptions',when:'Use to review repeating costs. Usage sits beside price, and the saving updates live.',fields:'items[{name, price, usage, keep}]',
+html:`<div><p class="big num" data-s></p><p class="m">saved a year with these choices</p></div><div>${U.map(u=>`<div class="li"><div><b>${u[0]}</b> <span class="num">${inr(u[1])}</span><p class="m">${u[2]}</p></div>${sw('Keep '+u[0],u[3])}</div>`).join('')}</div><div class="foot">${btn('','p')}</div>`,
+init(r){const f=$('.foot .b',r),draw=()=>{const off=U.filter((u,i)=>$$('.sw',r)[i].ariaChecked!=='true');$('[data-s]',r).textContent=inr(off.reduce((a,u)=>a+u[1]*12,0));if(f.isConnected){f.textContent=off.length?`Cancel ${off.length}`:'Keep everything';f.disabled=!off.length}return off.length};
+on(r,'.sw',()=>setTimeout(draw));f.onclick=()=>{const n=draw();$$('.sw',r).forEach(x=>x.disabled=true);later($('.foot',r),`Cancelling ${n}`,`Cancelled ${n}`,{undo(){$$('.sw',r).forEach(x=>x.disabled=false)}})};draw()}});
+}
