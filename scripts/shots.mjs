@@ -1,15 +1,14 @@
-// Saves every chat box as a PNG in screenshots/. Needs Google Chrome.
+// Saves every chat as a PNG in screenshots/. Needs Google Chrome.  Optional: node scripts/shots.mjs sky globe
 import {chromium} from 'playwright-core';
 import {fileURLToPath} from 'node:url';
-import {rm,mkdir} from 'node:fs/promises';
-const root=new URL('..',import.meta.url),out=fileURLToPath(new URL('screenshots/',root));
-const b=await chromium.launch({channel:'chrome'});
-const open=async()=>{const p=await b.newPage({viewport:{width:420,height:760},deviceScaleFactor:2});p.on('pageerror',e=>{console.error(e.message);process.exitCode=1});await p.goto(new URL('index.html',root).href);await p.evaluate(()=>document.fonts.ready);return p};
-const first=await open(),jobs=await first.evaluate(()=>GUIS.flatMap(g=>g.qs.map((q,i)=>[g.id,i])));
-await rm(out,{recursive:true,force:true});await mkdir(out);
-// Four pages share the work: enough to be quick without starving the animations.
+import {mkdir} from 'node:fs/promises';
+const root=new URL('..',import.meta.url),out=process.env.OUT||fileURLToPath(new URL('screenshots/',root)),only=process.argv.slice(2);await mkdir(out,{recursive:true});
+const b=await chromium.launch({channel:'chrome',args:['--enable-gpu','--use-angle=gl','--ignore-gpu-blocklist']});
+const open=async()=>{const p=await b.newPage({viewport:{width:440,height:760},deviceScaleFactor:2});p.on('pageerror',e=>{console.error(e.message);process.exitCode=1});p.on('console',m=>{if(m.type()==='error'){console.error(m.text());process.exitCode=1}});await p.goto(new URL('index.html',root).href);await p.evaluate(()=>document.fonts.ready);return p};
+const first=await open(),jobs=(await first.evaluate(()=>GUIS.flatMap(g=>g.qs.map((q,i)=>[g.id,i])))).filter(j=>!only.length||only.includes(j[0]));
+const WAIT={drum:5200,trip:4600,cab:4500,globe:3900,breathe:4600,sleep:3200,lamp:2600,day:3200};
 await Promise.all([first,...await Promise.all([1,2,3].map(open))].map(async p=>{for(let j;j=jobs.shift();){const[id,i]=j;
-  await p.evaluate(([id,i])=>{document.body.replaceChildren(chat(GUIS.find(g=>g.id===id),i));document.documentElement.style.background=document.body.style.background='transparent'},[id,i]);
-  await p.waitForTimeout(id==='mission'?5200:id==='climb'?4200:1900);
-  await p.locator('.chat').screenshot({path:`${out}${id}-${i+1}.png`,omitBackground:true})}}));
+  await p.evaluate(([id,i])=>{const c=chat(GUIS.find(g=>g.id===id),i);c.style.width='412px';document.body.replaceChildren(c);document.documentElement.style.background=document.body.style.background='transparent'},[id,i]);
+  await p.waitForTimeout(WAIT[id]||2400);
+  await p.locator('.chat').screenshot({path:`${out}/${id}-${i+1}.png`,omitBackground:true})}}));
 await b.close();
