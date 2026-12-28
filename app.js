@@ -41,7 +41,7 @@ const items=new Map(REPLIES.map(r=>{
 let job='',cols=0;
 const list=$('#list');
 list.innerHTML=GROUPS.map(g=>`<section class="group" id="${g.id}"><h2>${g.name}</h2><p>${g.text}</p><div class="cols"></div></section>`).join('');
-$('#groups').innerHTML=GROUPS.map(g=>`<a href="#${g.id}">${g.name}</a>`).join('');
+$('#groups').innerHTML=GROUPS.map(g=>`<a href="#${g.id}">${g.id[0].toUpperCase()+g.id.slice(1)}</a>`).join('');
 $('#jobs').innerHTML=JOBS.map(([n,t])=>`<button aria-pressed="false" data-job="${n}"><strong>${n}</strong><span>${t}</span><em>${REPLIES.filter(r=>r.job===n).length} replies</em></button>`).join('');
 function layout(){
   const f=words($('#find').value),w=list.clientWidth;cols=w>1000?3:w>620?2:1;let any=0;

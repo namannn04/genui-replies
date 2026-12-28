@@ -1,4 +1,4 @@
-group('system','When things need care','The moments that decide trust: unclear requests, risky ones, failures, and knowing when to say little.');
+group('trust','When things need care','The moments that decide trust: unclear requests, risky ones, failures, and knowing when to say little.');
 {
 add({id:'text.only',job:'Know',say:'Thanks, that’s all!',kw:'thank bye ok great hello hi',name:'Just text',when:'Use when nothing needs to be seen or done. A card here would only be noise.',fields:'text',html:`<p>Anytime. Have a good evening!</p>`});
 
