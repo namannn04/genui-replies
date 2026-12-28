@@ -1,0 +1,7 @@
+{
+  "name": "genui-replies",
+  "private": true,
+  "type": "module",
+  "scripts": { "shots": "node scripts/shots.mjs" },
+  "devDependencies": { "playwright-core": "^1.66.1" }
+}
