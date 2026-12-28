@@ -20,4 +20,11 @@ const X=[['Japanese','これは辛いですか？','Kore wa karai desu ka?'],['S
 add({id:'translate.show',job:'Know',say:'How do I ask if this is spicy in Japanese?',kw:'translate language speak phrase',name:'Phrase to show',when:'Use when the phone will be turned to someone else. Large text, with a way to say it.',fields:'phrase, language, script, sayIt',
 html:`<div class="box" style="background:var(--plum);color:#fff;padding:24px 16px;text-align:center"><p data-a style="font:700 27px/1.3 var(--head)"></p></div><p>Say it: <b data-b></b></p>${picks('l',X.map(x=>x[0]))}`,
 init(r){const d=i=>{$('[data-a]',r).textContent=X[i][1];$('[data-b]',r).textContent=X[i][2]};on(r,'.pick',(b,i)=>d(i));d(0)}});
+
+const Z=[['Which planet has the shortest day?',['Earth','Jupiter','Mars'],1,'Jupiter turns once in about 10 hours.'],['What does HTTP 404 mean?',['Not found','Server error','Not allowed'],0,'The server works, but has nothing at that address.'],['Which is the largest ocean?',['Atlantic','Indian','Pacific'],2,'The Pacific covers about a third of the Earth.']];
+add({id:'learn.quiz',job:'Choose',say:'Quiz me for five minutes',kw:'learn study test practice question game',name:'Quiz',when:'Use for learning and practice. Explain each answer, right or wrong, before moving on.',fields:'questions[{ask, options, answer, why}]',
+html:`<div data-q></div>`,
+init(r){let i=0,sc=0;const q=$('[data-q]',r),d=()=>{if(i>2){q.innerHTML=`<p class="big">${sc} of 3</p><p style="margin:8px 0 12px">${sc===3?'Full marks.':'Try once more and you’ll have it.'}</p>${btn('Play again','w')}`;$('.b',q).onclick=()=>{i=sc=0;d()};return}
+const z=Z[i];q.innerHTML=`<p class="m">Question ${i+1} of 3</p><h4 style="margin:4px 0 12px">${z[0]}</h4><div style="display:grid;gap:8px">${z[1].map(o=>`<button class="pick">${o}</button>`).join('')}</div>`;
+on(q,'.pick',(b,k)=>{const p=$$('.pick',q),ok=k===z[2];sc+=ok;p.forEach((x,j)=>{x.disabled=true;if(j===z[2])x.innerHTML=`<b class="ok">${icon('check')} ${x.textContent}</b>`;else if(j===k)x.innerHTML=`<span class="warn">${icon('x')} ${x.textContent}</span>`});q.insertAdjacentHTML('beforeend',`<p style="margin:12px 0" role="status"><b>${ok?'Right.':'Not quite.'}</b> ${z[3]}</p>${btn(i<2?'Next':'See score','p w')}`);$('.b',q).onclick=()=>{i++;d()}})};d()}});
 }
