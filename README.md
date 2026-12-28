@@ -10,6 +10,18 @@ The assistant works out the **kind** of question, not the exact words, and each 
 
 | Kind of question | Interface | File |
 |---|---|---|
+| Bill someone | An invoice that prints, with quantities you can change and a stamp | `gui/paper.js` |
+| File my expenses | Receipts on a desk, scanned and added up | `gui/paper.js` |
+| Check this before I sign | A contract under a magnifying glass, with lines to fix | `gui/paper.js` |
+| Get it signed | A signature line, a pen and a wax seal | `gui/paper.js` |
+| Work it out in my sheet | A spreadsheet that fills itself in and sorts | `gui/numbers.js` |
+| How is the business doing? | Twelve months of bars in 3D | `gui/numbers.js` |
+| Will we finish on time? | A project plan where one delay pushes the rest | `gui/numbers.js` |
+| Find a time for all of us | Three cities, three skies, one hour | `gui/numbers.js` |
+| What came out of the meeting? | The recording as a ring, with the decisions pinned | `gui/people.js` |
+| Help me say it right | A message that rewrites itself from gentle to firm | `gui/people.js` |
+| Turn it into a presentation | Slides you flick through and recolour | `gui/people.js` |
+| Who is this person? | A business card with notes on the back | `gui/people.js` |
 | How do I get there? | A lit Earth with your route | `gui/globe.js` |
 | What will the weather do? | A sky you drag through the day | `gui/sky.js` |
 | Where is it right now? | A small 3D city that follows the car | `gui/cab.js` |
@@ -37,7 +49,7 @@ The assistant works out the **kind** of question, not the exact words, and each 
 
 ## Add a kind
 
-Call `gui({...})` in a file under `gui/`: `type`, `when`, `h` (card height on a 380 wide stage), `bg`, `ink`, `amb` (page colour behind it), `think`, `hint`, `cue`, `qs` (`[question, sentence, data]`) and `draw(root, data)`. Then add its id to `ORDER` and `WALL` in `app.js`.
+Call `gui({...})` in a file under `gui/`: `type`, `when`, `h` (card height on a 380 wide stage), `bg`, `ink`, `amb` (page colour behind it), `think`, `hint`, `cue`, `qs` (`[question, sentence, data]`) and `draw(root, data)`. Then add its id to `ORDER` and `WALLS` in `app.js`.
 
 ## Screenshots
 
