@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant reply catalogue</title>
+<meta name="claude:search" content="A catalogue of generative UI replies for a personal assistant. Each situation is paired with a small working interface for messaging, mail, tools, calendar, money, travel and home. People try prompts in a live assistant, then filter and search the cards. Pink and plum, with vermilion accents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="intro">
+    <h1>Replies you can use, not just read</h1>
+    <p>A personal assistant can answer with a working interface. This catalogue pairs <b id="total">each</b> everyday situation with the reply to send for it.</p>
+    <p class="try">Ask the assistant</p>
+    <div id="prompts" class="prompts"></div>
+    <p class="note">Names, amounts and messages are samples. Nothing is really sent.</p>
+  </div>
+  <section class="phone" aria-label="Assistant demo">
+    <div class="ptop"><span class="orb"></span><b>Assistant</b><button id="clear" class="b s">Clear</button></div>
+    <div id="thread" class="thread" aria-live="polite"></div>
+    <form id="ask"><input id="q" aria-label="Message the assistant" placeholder="Try: split the dinner bill" autocomplete="off"><button class="b p" aria-label="Send"></button></form>
+  </section>
+</header>
+
+<section class="band jobs">
+  <h2>Start from what the person has to do</h2>
+  <p>The topic decides the content. The job decides the shape. Pick one to filter the catalogue.</p>
+  <div id="jobs"></div>
+</section>
+
+<main id="catalogue">
+  <div class="tools">
+    <nav id="groups" class="scroll" aria-label="Groups"></nav>
+    <input id="find" type="search" aria-label="Search replies" placeholder="Search replies">
+  </div>
+  <div id="list"></div>
+  <p id="none" hidden>No reply matches that. <button id="reset" class="b">Show all replies</button></p>
+</main>
+
+<section class="band ask">
+  <h2>The harder it is to undo, the more it asks</h2>
+  <ol id="ladder"></ol>
+</section>
+
+<section class="band surf">
+  <h2>One reply, four places</h2>
+  <p>The full interface only works in your own app. Elsewhere the same reply has to shrink to what the channel allows. Here is “Find a time with Riya and Dev”.</p>
+  <div id="surfaces"></div>
+</section>
+
+<script src="kit.js"></script>
+<script src="replies/messages.js"></script>
+<script src="replies/mail.js"></script>
+<script src="replies/tools.js"></script>
+<script src="replies/calendar.js"></script>
+<script src="replies/money.js"></script>
+<script src="replies/travel.js"></script>
+<script src="replies/answers.js"></script>
+<script src="replies/home.js"></script>
+<script src="replies/system.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
