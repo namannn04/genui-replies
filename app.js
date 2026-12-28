@@ -7,38 +7,47 @@ function answer(q){
   for(const g of GUIS){const own=g.qs.find(x=>x[0].toLowerCase()===q.toLowerCase());if(own)return{g,c:own}}
   const g=route(q);if(!g)return;const p=g.parse?.(q);return p?{g,c:[q,...p]}:{g,c:[q,...g.qs[0].slice(1)],sample:true}}
 
-// The reel: the last answer on the left, the current one in the middle, the next question on the right.
-const reel=$('#reel'),note=$('#note'),box=$('#q'),hero=$('header');
-const SHOW=[['inv',0],['globe',0],['bars',0],['rcpt',0],['lamp',0],['deck',0],['sky',0],['clause',0],['trip',0],['zones',0],['xls',0],['cab',0],['who',0],['tone',0]];
-let n=0,prev,cur,next,timer,auto=true,visible=true;
-const make=(g,c)=>{const el=chat(g,0,c,true);el.g=g;el.inert=true;return el};
-const queue=()=>{const[id,i]=SHOW[n++%SHOW.length],g=by(id);next=make(g,g.qs[i]);next.dataset.p=2;reel.append(next);requestAnimationFrame(()=>requestAnimationFrame(()=>next&&next.dataset.p==2&&(next.dataset.p=1)))};
-function advance(spec,sample){
-  clearTimeout(timer);if(spec&&next){next.remove();next=null}
-  if(!next){next=make(spec.g,spec.c);next.dataset.p=1;reel.append(next);next.offsetWidth}
-  const gone=prev;if(gone){gone.dataset.p=-2;setTimeout(()=>gone.remove(),700)}
-  if(cur){prev=cur;prev.dataset.p=-1;prev.inert=true}else prev=null;
-  cur=next;cur.dataset.p=0;cur.inert=false;next=null;
-  hero.style.setProperty('--amb',cur.g.amb);
-  note.innerHTML=`Kind of question: <b>${esc(cur.g.type)}</b>${sample?'<span>The card fits your question. What’s inside it is sample content.</span>':''}`;
-  if(auto)box.placeholder=$('.say',cur).textContent;
-  setTimeout(()=>cur.start?.(),spec?250:500);queue();
-  if(auto&&!still)timer=setTimeout(function go(){if(!auto)return;if(!visible||document.hidden)return timer=setTimeout(go,1500);advance()},10500)}
-const hold=()=>{auto=false;clearTimeout(timer)};
-new IntersectionObserver(e=>visible=e[0].isIntersecting,{threshold:.35}).observe(reel);
-reel.addEventListener('pointerdown',hold);box.addEventListener('focus',hold);
-$('#ask').onsubmit=e=>{e.preventDefault();const q=box.value.trim()||box.placeholder,a=answer(q);hold();
-  if(a)advance(a,a.sample);else note.innerHTML='<span>This demo doesn’t recognise that kind of question yet. In the real assistant, the AI model decides. Try “Make an invoice for Nova Foods”</span>'};
-$('#skip').onclick=()=>{hold();box.value='';box.placeholder=$('.say',next).textContent;advance()};
-{const g=by(SHOW[SHOW.length-1][0]);prev=chat(g,0);prev.g=g;prev.inert=true;prev.dataset.p=-1;reel.append(prev);const p=prev;prev=null;cur=p;queue();advance()}
+// The order of the gallery, and the groups you can filter by.
+const ALL=['inv','trip','clause','bars','globe','rcpt','lamp','xls','deck','sky','zones','who','inside','tone','pass','meet','sleep','gantt','cab','sign','timer','cross','orb','day','tiles','stack','drum','breathe','say'];
+const SETS=[['All',ALL],['At work',ALL.filter(i=>by(i).work)],['Money',['inv','rcpt','xls','bars','tiles','cross']],['Documents',['clause','sign','deck']],['People',['tone','who','meet','stack','say']],['Time',['gantt','zones','day','timer']],['Going places',['globe','trip','cab','pass','sky']],['Home and you',['lamp','sleep','inside','orb','drum','breathe']]];
 
-// The walls, one for work and one for the rest: columns that stay balanced, because every card has its own height.
-const WALLS={work:['inv','bars','clause','rcpt','xls','zones','deck','meet','who','tone','gantt','sign'],life:['globe','cross','timer','trip','sleep','inside','sky','tiles','cab','lamp','pass','orb','day','drum','breathe','stack','say']};
-for(const key in WALLS){const wall=$(`#${key} .wall`),tiles=WALLS[key].map(id=>{const g=by(id),a=document.createElement('article');a.id=id;
-  a.innerHTML=`<h3>${esc(g.type)}</h3><p>${esc(g.when)}</p><div class="slot"></div><p class="hint">${esc(g.hint)}</p><div class="qs">${g.qs.map((q,i)=>`<button aria-pressed="${!i}">${esc(q[0])}</button>`).join('')}</div>`;
-  const s=$('.slot',a);s.append(chat(g,0));
-  $$('.qs button',a).forEach((b,i)=>b.onclick=()=>{$$('.qs button',a).forEach(x=>x.setAttribute('aria-pressed',x===b));s.style.minHeight=s.offsetHeight+'px';const c=chat(g,i,null,true);s.replaceChildren(c);c.start?.()});
-  a.h=g.h+270;return a});
-let cols=0;const lay=()=>{const w=wall.clientWidth,c=w>1080?3:w>680?2:1;if(c===cols)return;cols=c;const C=[...Array(c)].map(()=>{const d=document.createElement('div');d.h=0;return d});for(const t of tiles){const d=C.reduce((a,b)=>b.h<a.h-60?b:a);d.append(t);d.h+=t.h}wall.replaceChildren(...C)};
-lay();new ResizeObserver(lay).observe(wall)}
+// Hero: every card, on a wall that keeps moving.
+const COLS=[['sky','inv','drum','clause','sleep','bars','stack'],['rcpt','globe','tiles','deck','lamp','sign','cross','zones'],['timer','xls','trip','meet','inside','tone','cab'],['pass','gantt','orb','who','day','breathe','say']];
+$('#tilt').innerHTML=COLS.map((c,i)=>`<div style="--d:${[74,92,80,70][i]}s;--r:${i%2?'reverse':'normal'}">${[...c,...c].map(id=>`<img src="posters/${id}.webp" data-id="${id}" width="380" height="${by(id).h}" alt="" decoding="async">`).join('')}</div>`).join('');
+$('#tilt').onclick=e=>e.target.dataset.id&&open(by(e.target.dataset.id));
+const tilt=$('#tilt');new IntersectionObserver(e=>tilt.classList.toggle('off',!e[0].isIntersecting)).observe(tilt);
+$('#try').innerHTML=[['rcpt',0],['clause',0],['globe',0]].map(([id,i])=>`<button data-id="${id}">${esc(by(id).qs[i][0])}</button>`).join('');$('#try').onclick=e=>e.target.dataset.id&&open(by(e.target.dataset.id));
+
+// Gallery: tiles with the live card. A few are double width so every row comes out full.
+const tile=id=>{const g=by(id),a=document.createElement('article');a.style.setProperty('--amb',g.amb);a.innerHTML=`<div class="tx"><h3>${esc(g.qs[0][0])}</h3><p>${esc(g.qs[0][1])}</p></div><div class="live" inert></div><button class="tap" aria-label="Open: ${esc(g.qs[0][0])}"></button>`;$('.live',a).append(chat(g,0));$('.tap',a).onclick=()=>open(g);return a};
+const T=Object.fromEntries(ALL.map(id=>[id,tile(id)])),grid=$('#grid');let set=0;
+const lay=()=>{const ids=SETS[set][1],n=ids.length,w=innerWidth,c=w>1060?3:w>660?2:1;let wide=c===1?0:(c-n%c)%c;if(c===3&&n>12)wide+=3;const every=wide>1?Math.floor(n/wide):n;
+  ids.forEach((id,i)=>T[id].classList.toggle('wide',wide>0&&i%every===0&&i/every<wide));grid.replaceChildren(...ids.map(id=>T[id]))};
+$('#chips').innerHTML=SETS.map((s,i)=>`<button aria-pressed="${!i}">${s[0]}<i>${s[1].length}</i></button>`).join('');
+$$('#chips button').forEach((b,i)=>b.onclick=()=>{set=i;$$('#chips button').forEach(o=>o.setAttribute('aria-pressed',o===b));const go=()=>lay();if(document.startViewTransition&&!still)document.startViewTransition(go);else go()});
+let lw=0;const size=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;lay()}});size.observe(document.body);lay();
+
+// How a reply arrives: the same chat, held at four moments.
+const G=by('lamp');$('#steps').append(...[['wait','You ask','In your own words.'],['think','It says what it’s doing','So the wait never feels empty.'],['line','It answers in one sentence','You could stop reading here.'],['','Then the interface opens','One thing to look at, one thing to touch.']].map(([s,h,p])=>{const d=document.createElement('div'),c=chat(G,0);if(s)c.dataset.s=s;d.innerHTML=`<div class="fr4"></div><h3>${h}</h3><p>${p}</p>`;$('.fr4',d).append(c);if(s)$('.fr4',d).inert=true;return d}));
+
+// The player: a phone you can keep chatting in.
+const dlg=$('#player'),thread=$('#thread'),box=$('.phone input',dlg);let cur;
+const down=()=>thread.scrollTo({top:thread.scrollHeight,behavior:still?'auto':'smooth'});
+const fill=g=>{cur=g;dlg.style.setProperty('--amb',g.amb);$('.kind',dlg).textContent=g.type;$('.hint2',dlg).textContent=g.hint+'.';
+  $('.ql',dlg).innerHTML=g.qs.map(q=>`<button>${esc(q[0])}</button>`).join('');$$('.ql button',dlg).forEach((b,i)=>b.onclick=()=>say(g,g.qs[i]));
+  const k=ALL.indexOf(g.id),N=ALL.length;[['.pv',-1],['.nx2',1]].forEach(([s,d])=>{const o=by(ALL[(k+d+N)%N]),b=$(s,dlg);$('span',b).textContent=o.type;b.onclick=()=>show(o)});try{history.replaceState(history.state,'','#'+g.id)}catch{}};
+const say=(g,c,sample)=>{if(g!==cur)fill(g);$$('.ql button',dlg).forEach(b=>b.setAttribute('aria-pressed',b.textContent===c[0]));const el=chat(g,0,c,true);thread.append(el);while(thread.children.length>4)thread.firstChild.remove();
+  if(sample)html(el,'<p class="smp">The interface fits your question. What’s inside it is sample content.</p>');setTimeout(()=>el.start?.(),350);requestAnimationFrame(down);setTimeout(down,1700)};
+const show=(g,c,s)=>{thread.replaceChildren();cur=null;say(g,c||g.qs[0],s)};
+function open(g,c,s){if(!dlg.open){try{history.pushState({p:1},'','#'+g.id)}catch{}dlg.showModal();document.documentElement.classList.add('lock')}show(g,c,s)}
+const shut=()=>{if(!dlg.open)return;dlg.close()};
+dlg.addEventListener('close',()=>{if(dlg.open)return;thread.replaceChildren();window.speechSynthesis?.cancel();document.documentElement.classList.remove('lock');try{history.replaceState(null,'',location.pathname+location.search)}catch{}});
+$('.x',dlg).onclick=shut;addEventListener('popstate',shut);
+dlg.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')$('.nx2',dlg).click();if(e.key==='ArrowLeft')$('.pv',dlg).click()});
+const ask=(q,inside)=>{const a=answer(q);if(a)return inside?say(a.g,a.c,a.sample):open(a.g,a.c,a.sample);if(!inside)open(by('drum'));
+  const el=document.createElement('div');el.className='chat';el.innerHTML=`<p class="say">${esc(q)}</p><p class="none">This demo doesn’t know that kind of question yet. In the real assistant, the AI model decides. Try one of these:</p><div class="alt">${['inv','zones','drum'].map(i=>`<button data-id="${i}">${esc(by(i).qs[0][0])}</button>`).join('')}</div>`;$('.alt',el).onclick=e=>{const g=by(e.target.dataset.id);if(g)say(g,g.qs[0])};inside?thread.append(el):thread.replaceChildren(el);requestAnimationFrame(down)};
+$('#ask').onsubmit=e=>{e.preventDefault();const i=$('#q');ask(i.value.trim()||i.placeholder);i.value=''};
+$('.phone form',dlg).onsubmit=e=>{e.preventDefault();const q=box.value.trim();if(q){ask(q,true);box.value=''}};
+$('#any').onclick=()=>open(by(ALL[Math.floor(Math.random()*ALL.length)]));
+{const g=by(location.hash.slice(1));if(g)open(g)}
 }
