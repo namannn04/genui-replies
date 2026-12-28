@@ -13,7 +13,7 @@ html:`<div style="background:var(--hot);color:var(--plum);margin:-16px -16px 0;p
 
 add({id:'ride.track',job:'Follow',say:'Where’s my cab?',kw:'taxi ride driver eta track',name:'Live ride',when:'Use while something is on its way. Minutes first, then how to spot it.',fields:'etaMinutes, driver, plate, car, progress',
 html:`<div class="row n"><div class="grow"><p class="big" data-t>4 min away</p><p class="m">White hatchback, Suresh</p></div><b class="box num">RJ 14 XX 0000</b></div><div style="position:relative;height:44px"><div class="bar" style="position:absolute;top:28px;left:0;right:0"><i style="width:35%;transition:width 1s linear"></i></div><span data-c style="position:absolute;top:0;left:35%;transform:translateX(-50%);transition:left 1s linear">${icon('car')}</span><span style="position:absolute;right:0;top:0">${icon('home')}</span></div><div class="foot">${btn('Message driver','grow')}${btn('Share ride','grow')}</div>`,
-init(r){let p=35;const t=setInterval(()=>{if(p>35&&!r.isConnected)return clearInterval(t);p=Math.min(96,p+1);$('.bar i',r).style.width=$('[data-c]',r).style.left=p+'%';const m=Math.ceil((96-p)/15);$('[data-t]',r).textContent=m?`${m} min away`:'Your cab is here';if(p>=96)clearInterval(t)},1000);
+init(r){let p=35;const t=setInterval(()=>{if(!r.isConnected)return;p=Math.min(96,p+1);$('.bar i',r).style.width=$('[data-c]',r).style.left=p+'%';const m=Math.ceil((96-p)/15);$('[data-t]',r).textContent=m?`${m} min away`:'Your cab is here';if(p>=96)clearInterval(t)},1000);
 const [a,b]=$$('.foot .b',r);a.onclick=()=>{a.disabled=true;a.textContent='Sent “Coming down”'};b.onclick=()=>{b.disabled=true;b.textContent='Shared with Riya'}}});
 
 const C=[['Paneer roll',180,2],['Masala chai',40,2],['Gulab jamun',90,0]];

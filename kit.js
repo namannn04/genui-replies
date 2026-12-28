@@ -12,16 +12,20 @@ const foot=(...b)=>`<div class="foot">${b.join('')}</div>`;
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const on=(r,s,f,ev='click')=>$$(s,r).forEach((e,i)=>e.addEventListener(ev,x=>f(e,i,x)));
+// Keep keyboard focus in the card when its buttons are replaced.
+const keep=el=>{const b=$('button',el)||el;if(b===el)el.tabIndex=-1;b.focus({preventScroll:true})};
 // Swap an element's content for a status line; undo brings the original back.
 function status(el,text,{ic:i='check',undo,cls='ok'}={}){
-  const old=[...el.childNodes];
+  const old=[...el.childNodes],had=el.contains(document.activeElement);
   el.innerHTML=`<div class="status grow"><b class="${cls}">${icon(i)}</b><span role="status">${text}</span>${undo?btn('Undo','s'):''}</div>`;
   if(undo)$('button',el).onclick=()=>{el.replaceChildren(...old);if(undo.call)undo()};
+  if(had)keep(el);
 }
 // Reversible action: wait a few seconds with Undo on offer, then finish.
 function later(el,doing,done,{sec=5,then,undo}={}){
-  const old=[...el.childNodes];
+  const old=[...el.childNodes],had=el.contains(document.activeElement);
   el.innerHTML=`<div class="status grow"><span role="status">${doing}</span>${btn('Undo','s')}<i class="count" style="animation-duration:${sec}s"></i></div>`;
+  if(had)keep(el);
   const t=setTimeout(()=>{status(el,done);then&&then()},sec*1000);
   $('button',el).onclick=()=>{clearTimeout(t);el.replaceChildren(...old);undo&&undo()};
 }

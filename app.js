@@ -29,7 +29,8 @@ $('#ask').onsubmit=e=>{e.preventDefault();const t=$('#q').value.trim();if(!t)ret
 $('#clear').onclick=()=>thread.replaceChildren();
 for(const id of['calendar.slots','money.split','claude.handoff','mail.triage','system.danger','travel.flights','home.scene']){
   const r=byId(id);if(!r)continue;const b=document.createElement('button');b.textContent=r.say;b.onclick=()=>answer(r.say,r);$('#prompts').append(b)}
-if(byId('wa.draft')){say(byId('wa.draft').say);show(byId('wa.draft'))}
+for(const id of['weather.answer','wa.draft']){const r=byId(id);say(r.say);show(r)}
+down();
 
 // Catalogue
 const JOBS=[['Know','Read it and move on. Lead with the answer.'],['Choose','Pick one of a few. Show what makes them differ.'],['Approve','Check it before it goes out. Show exactly what will be sent.'],['Adjust','Change a value and see the result move.'],['Follow','Watch work in progress, and stop it if needed.']];

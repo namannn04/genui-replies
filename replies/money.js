@@ -1,7 +1,7 @@
 group('money','Money','Amounts are large, names are verified, and paying is never a single tap.');
 {
 add({id:'pay.confirm',job:'Approve',say:'Pay Ramesh 1,200 for the electrician work',kw:'upi pay money transfer send rupees',name:'Slide to pay',when:'Use for every payment. The verified name and account sit next to the amount.',fields:'to, verifiedName, handle, amount, from',
-html:`${top_(av('Ramesh',1),'Ramesh Electricals','Verified name, ramesh@examplebank')}<p class="big num" style="font-size:46px">₹1,200</p><p class="m">From savings, ending 4417</p><div data-f><label class="box" style="display:block;text-align:center;font-weight:600">Slide right to pay<input type="range" min="0" max="100" value="0" aria-label="Slide to pay 1,200 rupees"></label></div>`,
+html:`${top_(av('Ramesh',1),'Ramesh Electricals','Verified name, ramesh@examplebank')}<p class="big num" style="font-size:46px">₹1,200</p><p class="m">From savings, ending 4417</p><div data-f><label class="box" style="display:block;text-align:center;font-weight:600">Slide right to pay<input class="pay" type="range" min="0" max="100" value="0" aria-label="Slide to pay 1,200 rupees"></label></div>`,
 init(r){const i=$('input',r);i.onchange=()=>{if(+i.value<95){i.value=0;return}$('[data-f]',r).innerHTML='<div class="status"><i class="spin"></i><span role="status">Paying</span></div>';setTimeout(()=>status($('[data-f]',r),'Paid ₹1,200 to Ramesh Electricals'),1300)}}});
 
 const N=['You','Riya','Dev','Sana'];
@@ -17,6 +17,6 @@ html:`<div><p class="big num">₹11,460</p><p class="m">on food in December, ₹
 const U=[['Video',649,'Last watched yesterday',1],['Gym app',499,'Not opened since October',0],['Cloud storage',130,'72% full',1],['Music',119,'Used daily',1]];
 add({id:'money.subscriptions',job:'Adjust',say:'Which subscriptions can I drop?',kw:'cancel monthly recurring save',name:'Subscriptions',when:'Use to review repeating costs. Usage sits beside price, and the saving updates live.',fields:'items[{name, price, usage, keep}]',
 html:`<div><p class="big num" data-s></p><p class="m">saved a year with these choices</p></div><div>${U.map(u=>`<div class="li"><div><b>${u[0]}</b> <span class="num">${inr(u[1])}</span><p class="m">${u[2]}</p></div>${sw('Keep '+u[0],u[3])}</div>`).join('')}</div><div class="foot">${btn('','p')}</div>`,
-init(r){const f=$('.foot .b',r),draw=()=>{const off=U.filter((u,i)=>$$('.sw',r)[i].ariaChecked!=='true');$('[data-s]',r).textContent=inr(off.reduce((a,u)=>a+u[1]*12,0));if(f.isConnected){f.textContent=off.length?`Cancel ${off.length}`:'Keep everything';f.disabled=!off.length}return off.length};
+init(r){const f=$('.foot .b',r),draw=()=>{const off=U.filter((u,i)=>$$('.sw',r)[i].ariaChecked!=='true');$('[data-s]',r).textContent=inr(off.reduce((a,u)=>a+u[1]*12,0));f.textContent=off.length?`Cancel ${off.length}`:'Keep everything';f.disabled=!off.length;return off.length};
 on(r,'.sw',()=>setTimeout(draw));f.onclick=()=>{const n=draw();$$('.sw',r).forEach(x=>x.disabled=true);later($('.foot',r),`Cancelling ${n}`,`Cancelled ${n}`,{undo(){$$('.sw',r).forEach(x=>x.disabled=false)}})};draw()}});
 }

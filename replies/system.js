@@ -11,7 +11,7 @@ html:`${top_(`<b class="warn">${icon('alert')}</b>`,'Delete 2,318 mails?','This 
 init(r){const f=$('.foot',r),[a,b]=$$('.b',f);a.onclick=()=>status(f,'2,318 mails archived',{undo:1});hold(b,()=>status(f,'2,318 mails deleted',{ic:'x',cls:'warn'}))}});
 
 add({id:'system.failed',job:'Choose',say:'Did my message to Sana go through?',kw:'error fail retry offline problem',name:'It didn’t work',when:'Use when an action fails. Say what happened, that nothing was lost, and what to try.',fields:'what, reason, saved, ways[]',
-html:`${top_(`<b class="warn">${icon('alert')}</b>`,'No, it wasn’t sent','WhatsApp lost its connection')}<p class="wa them">Reached home, talk tomorrow?</p><p>Your message is saved.</p><div class="foot">${btn('Send as SMS','grow')}${btn('Try again','p')}</div>`,
+html:`${top_(`<b class="warn">${icon('alert')}</b>`,'No, it wasn’t sent','WhatsApp lost its connection')}<p class="wa">Reached home, talk tomorrow?</p><p>Your message is saved.</p><div class="foot">${btn('Send as SMS','grow')}${btn('Try again','p')}</div>`,
 init(r){const f=$('.foot',r),[a,b]=$$('.b',f);a.onclick=()=>later(f,'Sending as SMS','Sent as SMS');b.onclick=()=>{f.innerHTML='<div class="status"><i class="spin"></i><span role="status">Trying again</span></div>';setTimeout(()=>status(f,'Sent on WhatsApp'),1500)}}});
 
 add({id:'nudge.leave',job:'Know',say:'Tell me when to leave for the airport',kw:'proactive alert notification traffic time',name:'Unprompted nudge',when:'Use when the assistant speaks first. It needs a reason, a deadline and an easy way to dismiss.',fields:'headline, because, actions[], dismiss',
