@@ -28,7 +28,7 @@ const RENT={a:y=>21000*12*(Math.pow(1.06,y)-1)/.06,b:y=>16e5+5e5+emi*12*y+8e4*y-
 gui({id:'cross',type:'Which one is better for me?',when:'Two choices where the answer depends',h:400,bg:'#fff',ink:'#0b0f1c',amb:'#c4d3ff',think:'Running the numbers',hint:'Drag to move the point in time',
 cue:/\b(cheaper|rent or|or rent|buy or|or buy|better|worth it|compare|versus|vs)\b/i,
 qs:[['Should I rent or buy a flat?','Rent if you may move within six years. Buy if you’re staying.',{n:['Renting','Buying'],a:RENT.a,b:RENT.b,max:14,at:4,f:lakh,x:y=>`${y.toFixed(0)} ${Math.round(y)===1?'year':'years'}`,say:(w,x)=>`saved by ${w?'buying':'renting'}, after ${x}`,note:'80 L flat, 21k rent, 8.5% loan. Sample numbers.'}],
-['Is it cheaper to own a car or take cabs?','Cabs win, until you drive a lot.',{n:['Cabs','Own car'],a:k=>k*18,b:k=>14000+k*8,max:2400,at:700,f:inr,x:k=>`${Math.round(k/50)*50} km`,say:(w,x)=>`saved a month by ${w?'owning a car':'taking cabs'}, at ${x}`,note:'₹18 a km by cab. Car: 14k a month plus ₹8 a km.'}]],
+['Is it cheaper to own a car or take cabs?','Cabs win, until you drive a lot.',{n:['Cabs','Own car'],a:k=>k*18,b:k=>14000+k*8,max:2400,at:700,f:inr,x:k=>`${Math.round(k/50)*50} km`,say:(w,x)=>`saved a month with ${w?'a car':'cabs'}, at ${x}`,note:'₹18 a km by cab. Car: 14k a month plus ₹8 a km.'}]],
 draw(root,d){
   const x=stage(root,400),C=['#2456ff','#ff4d2e'],L=22,Rr=358,T=170,B=338,s=spring(0,60,13);s.to=d.at;let cr=0;while(d.a(cr)<d.b(cr)&&cr<d.max)cr+=d.max/2000;
   html(root,`<div class="top col"><b class="num"></b><span class="sub"></span></div><small class="note">${d.note}</small>`);const num=$('.num',root),sub=$('.sub',root);
