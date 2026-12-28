@@ -10,5 +10,5 @@ const WAIT={inv:3600,rcpt:4200,clause:2600,sign:3600,xls:5200,bars:3200,gantt:34
 await Promise.all([first,...await Promise.all([1,2,3].map(open))].map(async p=>{for(let j;j=jobs.shift();){const[id,i]=j;
   await p.evaluate(([id,i])=>{const c=chat(GUIS.find(g=>g.id===id),i);c.style.width='412px';document.body.replaceChildren(c);document.documentElement.style.background=document.body.style.background='transparent'},[id,i]);
   await p.waitForTimeout(WAIT[id]||2400);
-  await p.locator('.chat').screenshot({path:`${out}/${id}-${i+1}.png`,omitBackground:true})}}));
+  await p.locator('.chat').screenshot({path:`${out}/${id}-${i+1}.png`,omitBackground:true});if(process.env.CARDS&&!i)await p.locator('.card').screenshot({path:`${out}/card-${id}.png`,omitBackground:true})}}));
 await b.close();

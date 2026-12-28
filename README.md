@@ -47,9 +47,13 @@ The assistant works out the **kind** of question, not the exact words, and each 
 3. One plain sentence answers the question.
 4. The card opens, with one thing to look at and one thing to touch.
 
+## The website
+
+The moving wall at the top uses pictures from `posters/`. The gallery tiles show the live cards. Clicking one opens the player, a phone you can keep chatting in. Every kind has its own link, such as `#inv` or `#globe`. The website's styles are in `site.css`; the cards use `style.css` and `work.css`.
+
 ## Add a kind
 
-Call `gui({...})` in a file under `gui/`: `type`, `when`, `h` (card height on a 380 wide stage), `bg`, `ink`, `amb` (page colour behind it), `think`, `hint`, `cue`, `qs` (`[question, sentence, data]`) and `draw(root, data)`. Then add its id to `ORDER` and `WALLS` in `app.js`.
+Call `gui({...})` in a file under `gui/`: `type`, `when`, `h` (card height on a 380 wide stage), `bg`, `ink`, `amb` (page colour behind it), `think`, `hint`, `cue`, `qs` (`[question, sentence, data]`) and `draw(root, data)`. Then add its id to `ORDER`, `ALL`, `SETS` and `COLS` in `app.js`, and save its picture as `posters/<id>.webp`.
 
 ## Screenshots
 
