@@ -6,7 +6,7 @@ const root=new URL('..',import.meta.url),out=process.env.OUT||fileURLToPath(new 
 const b=await chromium.launch({channel:'chrome',args:['--enable-gpu','--use-angle=gl','--ignore-gpu-blocklist']});
 const open=async()=>{const p=await b.newPage({viewport:{width:440,height:760},deviceScaleFactor:2});p.on('pageerror',e=>{console.error(e.message);process.exitCode=1});p.on('console',m=>{if(m.type()==='error'){console.error(m.text());process.exitCode=1}});await p.goto(new URL('index.html',root).href);await p.evaluate(()=>document.fonts.ready);return p};
 const first=await open(),jobs=(await first.evaluate(()=>GUIS.flatMap(g=>g.qs.map((q,i)=>[g.id,i])))).filter(j=>!only.length||only.includes(j[0]));
-const WAIT={drum:5200,trip:4600,cab:4500,globe:3900,breathe:4600,sleep:3200,lamp:2600,day:3200};
+const WAIT={inv:3600,rcpt:4200,clause:2600,sign:3600,xls:5200,bars:3200,gantt:3400,zones:2600,meet:2600,tone:4200,deck:2700,who:3600,drum:5200,trip:4600,cab:4500,globe:3900,breathe:4600,sleep:3200,lamp:2600,day:3200};
 await Promise.all([first,...await Promise.all([1,2,3].map(open))].map(async p=>{for(let j;j=jobs.shift();){const[id,i]=j;
   await p.evaluate(([id,i])=>{const c=chat(GUIS.find(g=>g.id===id),i);c.style.width='412px';document.body.replaceChildren(c);document.documentElement.style.background=document.body.style.background='transparent'},[id,i]);
   await p.waitForTimeout(WAIT[id]||2400);
