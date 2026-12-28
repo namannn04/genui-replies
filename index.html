@@ -4,32 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Assistant GUI gallery</title>
-<meta name="claude:search" content="A gallery of playful generative interfaces that a personal assistant can answer with. Eighteen kinds of question each get their own animated GUI inside a chat box, such as a globe, a spin wheel, a balance, a city of bars and a breathing flower. People type a question to see which one appears.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700&family=Onest:wght@400;500;600&display=swap">
+<meta name="claude:search" content="A gallery of generative interfaces a personal assistant can reply with instead of plain text. Seventeen kinds of question each get their own animated card inside a chat, such as a lit Earth, a live city map, an exploded phone, a kitchen timer and a boarding pass. People type a question or tap one to watch the reply build itself.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@700&display=swap&text=%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <div class="intro">
-    <h1>Ask it anything, and the answer is a GUI</h1>
-    <p>Nobody knows what people will ask. So the assistant works out what <em>kind</em> of question it is, and builds the interface for that kind.</p>
-    <form id="ask"><input id="q" aria-label="Ask a question" placeholder="Pizza, dosa or momos?" autocomplete="off"><button>Ask</button></form>
-    <div id="try"></div>
-    <ol id="how" aria-live="polite"></ol>
-  </div>
-  <div id="hero"></div>
+  <h1>Answers you can touch</h1>
+  <p class="lead">Ask a personal assistant anything. It works out what kind of question it is, and replies with an interface made for it.</p>
+  <form id="ask"><input id="q" aria-label="Ask a question" placeholder="How far is Tokyo?" autocomplete="off"><button aria-label="Ask"><svg viewBox="0 0 24 24"><path d="M12 19V5.5M5.8 11.4 12 5.2l6.2 6.2"/></svg></button></form>
+  <p id="note" aria-live="polite"></p>
+  <div id="reel"></div>
+  <button id="skip">Next question</button>
 </header>
 <main>
-  <h2>Eighteen kinds of question, eighteen interfaces</h2>
-  <p>Everything moves, so touch it. Tap another question under a chat and the same GUI refills itself. Content is sample data.</p>
+  <h2>Seventeen kinds of question</h2>
+  <p class="lead">Each one has its own interface. Tap another question and the same interface refills itself. Everything here is sample data.</p>
   <div id="wall"></div>
 </main>
 <script src="core.js"></script>
 <script src="gui/land.js"></script>
-<script src="gui/world.js"></script>
-<script src="gui/play.js"></script>
-<script src="gui/numbers.js"></script>
-<script src="gui/mind.js"></script>
+<script src="gui/sky.js"></script>
+<script src="gui/globe.js"></script>
+<script src="gui/orb.js"></script>
+<script src="gui/cab.js"></script>
+<script src="gui/choose.js"></script>
+<script src="gui/body.js"></script>
+<script src="gui/things.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
