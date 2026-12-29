@@ -16,7 +16,7 @@ gui({id:'tall',type:'How big is it, really?',when:'Heights, sizes, distances',h:
 cue:/\bhow (tall|high|big|large) (is|are|was)\b/i,
 qs:[['How tall is the Burj Khalifa?','828 metres. That’s about eleven Qutub Minars.',{to:4}],['How tall is the Statue of Unity?','182 metres. That’s two and a half Qutub Minars.',{to:2}]],
 draw(root,d){
-  const x=stage(root,490),G=396,T=BUILD[d.to],B=BUILD[1],v=sp(0,0,14,8);let mine=false;
+  const x=stage(root,490),G=396,T=BUILD[d.to],B=BUILD[1],v=sp(0,0,26,10);let mine=false;
   html(root,`<div class="top col"><b class="num"></b><span class="sub"></span></div><input type="range" min="0" max="${d.to}" step=".001" value="0" aria-label="Zoom out">`);const num=$('.num',root),sub=$('.sub',root),inp=$('input',root);
   inp.oninput=()=>{mine=true;v.to=+inp.value;v.k=90;v.c=18};
   tick(root,(t,dt)=>{if(!mine)v.to=t<.8?0:Math.min(d.to,(t-.8)*1.5);if(still&&!mine)v.v=v.to;v.step(dt);if(!mine)inp.value=v.v;inp.style.setProperty('--k',v.v/d.to);
@@ -24,7 +24,7 @@ draw(root,d){
     const g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,mixc([120,196,255],[58,92,214],k));g.addColorStop(1,mixc([226,244,255],[255,206,176],k));x.fillStyle=g;x.fillRect(0,0,W,490);
     // sun and clouds hang at real heights, so they sink as you zoom out
     x.fillStyle='#fff6d8';x.beginPath();x.arc(66,G-lerp(120,64,k),27,0,TAU);x.fill();
-    for(let c=0;c<16;c++){const m=[14,60,210,640][c%4]*(1+hash(c,1)*.5),r=m*.13*S,X=250+((hash(c,4)-.55)*m*3.4)*S+Math.sin(t*.12+c)*5,Y=G-m*S;if(r<5||r>120||Y<130)continue;x.globalAlpha=.75*clamp((r-5)/12)*clamp((120-r)/60);x.fillStyle='#fff';x.beginPath();x.ellipse(X,Y,r*1.9,r*.5,0,0,TAU);x.ellipse(X-r*.5,Y-r*.35,r*.75,r*.55,0,0,TAU);x.ellipse(X+r*.45,Y-r*.5,r*.9,r*.7,0,0,TAU);x.fill()}x.globalAlpha=1;
+    for(let c=0;c<16;c++){const m=[14,60,210,640][c%4]*(1+hash(c,1)*.5),r=m*.13*S,X=250+((hash(c,4)-.55)*m*3.4)*S+Math.sin(t*.12+c)*5,Y=G-m*S;if(r<5||r>120||Y<205)continue;x.globalAlpha=.75*clamp((r-5)/12)*clamp((120-r)/60);x.fillStyle='#fff';x.beginPath();x.ellipse(X,Y,r*1.9,r*.5,0,0,TAU);x.ellipse(X-r*.5,Y-r*.35,r*.75,r*.55,0,0,TAU);x.ellipse(X+r*.45,Y-r*.5,r*.9,r*.7,0,0,TAU);x.fill()}x.globalAlpha=1;
     const X=o=>248+(o.x-fx)*S;
     // how many Qutub Minars fit
     const end=clamp((u-d.to+.12)*9)*clamp(t-1),n=T.m/B.m,sx=n>4?192:136;if(end>0){for(let q=0;q<Math.ceil(n);q++){const o=ease(end*2.2-q*.1);if(o<=0)continue;const H=B.m*S;x.save();x.beginPath();x.rect(0,G-T.m*S,W,T.m*S+2);x.clip();x.translate(sx,G-q*H-(1-o)*30);x.globalAlpha=o;x.fillStyle=q%2?'#e2785a':B.c;B.f(x,H);x.restore()}x.globalAlpha=end;x.fillStyle=k>.8?'#fff':'#0b1a3d';x.font='600 15px "Host Grotesk"';x.textAlign='right';const tx=n>4?'11 Minars':'2½ Minars';x.fillText(tx,sx-22,G-T.m*S*.5+5);x.globalAlpha=1}
