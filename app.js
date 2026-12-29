@@ -1,31 +1,51 @@
 {
 const by=id=>GUIS.find(g=>g.id===id);
 // The logic: read the kind of question, not the exact words. First match wins, so narrow kinds come first.
-const ORDER=['tone','inv','rcpt','clause','sign','deck','xls','zones','meet','who','gantt','bars','say','breathe','timer','pass','lamp','trip','inside','orb','stack','cross','day','cab','globe','tiles','sleep','sky','drum'];
+const ORDER=['abm','unpaid','onboard','nurture','plg','after','near','save','sched','bulk','hold','party','taste','tall','time','tone','inv','rcpt','clause','sign','deck','xls','zones','meet','who','gantt','bars','say','breathe','timer','pass','lamp','trip','inside','orb','stack','cross','day','cab','globe','tiles','sleep','sky','drum'];
 function route(q){for(const id of ORDER){const g=by(id);if(g.cue.test(q))return g}}
 function answer(q){
   for(const g of GUIS){const own=g.qs.find(x=>x[0].toLowerCase()===q.toLowerCase());if(own)return{g,c:own}}
   const g=route(q);if(!g)return;const p=g.parse?.(q);return p?{g,c:[q,...p]}:{g,c:[q,...g.qs[0].slice(1)],sample:true}}
 
-// The order of the gallery, and the groups you can filter by.
-const ALL=['inv','trip','clause','bars','globe','rcpt','lamp','xls','deck','sky','zones','who','inside','tone','pass','meet','sleep','gantt','cab','sign','timer','cross','orb','day','tiles','stack','drum','breathe','say'];
-const SETS=[['All',ALL],['At work',ALL.filter(i=>by(i).work)],['Money',['inv','rcpt','xls','bars','tiles','cross']],['Documents',['clause','sign','deck']],['People',['tone','who','meet','stack','say']],['Time',['gantt','zones','day','timer']],['Going places',['globe','trip','cab','pass','sky']],['Home and you',['lamp','sleep','inside','orb','drum','breathe']]];
+// Five worlds, one for each thing the assistant can do. The dock moves between them.
+const WORLDS=[
+  {id:'answers',n:'Answers',c:'#8fc7ff',h:'Answers you can play with',p:'The things you’d ask any chatbot. You get something to move, not a paragraph to read.',g:['tall','save','globe','time','cross','sky','inside','tiles','sleep','cab','stack','say','breathe'],
+   i:'<rect x="6" y="20" width="6" height="14" rx="2"/><rect x="15" y="13" width="6" height="21" rx="2"/><rect x="24" y="7" width="6" height="27" rx="2"/>'},
+  {id:'actions',n:'Actions',c:'#ffcf4d',h:'It does the work for you',p:'Reminders, repeating jobs, chains that start by themselves, and one job on hundreds of things.',g:['after','bulk','sched','near','trip','lamp','day','orb','timer','pass'],
+   i:'<rect x="6" y="9" width="6" height="25" rx="2"/><rect x="17" y="9" width="6" height="25" rx="2"/><rect x="28" y="9" width="6" height="25" rx="2"/>'},
+  {id:'asks',n:'Asks back',c:'#ffab8f',h:'When it needs to ask you something',p:'Half a question is fine. It asks for the rest with something you can touch.',g:['party','hold','taste','drum'],
+   i:'<path d="M5 12q0-6 6-6h18q6 0 6 6v10q0 6-6 6H17l-8 7v-7.500q-4-1-4-5.500z"/><circle class="k" cx="13" cy="17" r="2.600"/><circle class="k" cx="20" cy="17" r="2.600"/><circle class="k" cx="27" cy="17" r="2.600"/>'},
+  {id:'emails',n:'Emails',c:'#86dcae',h:'Emails that move',p:'Campaigns, payment reminders, welcomes and follow-ups, each with its own illustration.',g:['unpaid','abm','plg','onboard','nurture'],
+   i:'<rect x="4" y="10" width="32" height="23" rx="4"/><path class="k fl" d="M6 12l14 11 14-11"/>'},
+  {id:'work',n:'Work',c:'#c9b8ff',h:'The office part of the day',p:'Invoices, contracts, sheets, plans and the people you work with.',g:['inv','clause','bars','rcpt','xls','deck','zones','who','tone','meet','gantt','sign'],
+   i:'<path d="M9 4h15l8 8v20q0 4-4 4H9q-4 0-4-4V8q0-4 4-4z"/><path class="k" d="M12 17h15M12 23h15M12 29h8"/>'}];
+const ALL=WORLDS.flatMap(w=>w.g);
 
 // Hero: every card, on a wall that keeps moving.
-const COLS=[['sky','inv','drum','clause','sleep','bars','stack'],['rcpt','globe','tiles','deck','lamp','sign','cross','zones'],['timer','xls','trip','meet','inside','tone','cab'],['pass','gantt','orb','who','day','breathe','say']];
-$('#tilt').innerHTML=COLS.map((c,i)=>`<div style="--d:${[74,92,80,70][i]}s;--r:${i%2?'reverse':'normal'}">${[...c,...c].map(id=>`<img src="posters/${id}.webp" data-id="${id}" width="380" height="${by(id).h}" alt="" decoding="async">`).join('')}</div>`).join('');
+const COLS=[['sky','inv','plg','drum','clause','hold','sleep','bars','near','stack','abm'],['rcpt','globe','after','tiles','unpaid','deck','tall','lamp','sign','cross','zones'],['timer','onboard','xls','party','trip','bulk','meet','inside','tone','time','cab'],['pass','save','gantt','taste','orb','nurture','who','sched','day','breathe','say']];
+$('#tilt').innerHTML=COLS.map((c,i)=>`<div style="--d:${[116,138,124,110][i]}s;--r:${i%2?'reverse':'normal'}">${[...c,...c].map(id=>`<img src="posters/${id}.webp" data-id="${id}" width="380" height="${by(id).h}" alt="" decoding="async">`).join('')}</div>`).join('');
 $('#tilt').onclick=e=>e.target.dataset.id&&open(by(e.target.dataset.id));
 const tilt=$('#tilt');new IntersectionObserver(e=>tilt.classList.toggle('off',!e[0].isIntersecting)).observe(tilt);
-$('#try').innerHTML=[['rcpt',0],['clause',0],['globe',0]].map(([id,i])=>`<button data-id="${id}">${esc(by(id).qs[i][0])}</button>`).join('');$('#try').onclick=e=>e.target.dataset.id&&open(by(e.target.dataset.id));
+$('#try').innerHTML=[['unpaid',0],['after',0],['tall',0]].map(([id,i])=>`<button data-id="${id}">${esc(by(id).qs[i][0])}</button>`).join('');$('#try').onclick=e=>e.target.dataset.id&&open(by(e.target.dataset.id));
 
 // Gallery: tiles with the live card. A few are double width so every row comes out full.
 const tile=id=>{const g=by(id),a=document.createElement('article');a.style.setProperty('--amb',g.amb);a.innerHTML=`<div class="tx"><h3>${esc(g.qs[0][0])}</h3><p>${esc(g.qs[0][1])}</p></div><div class="live" inert></div><button class="tap" aria-label="Open: ${esc(g.qs[0][0])}"></button>`;$('.live',a).append(chat(g,0));$('.tap',a).onclick=()=>open(g);return a};
-const T=Object.fromEntries(ALL.map(id=>[id,tile(id)])),grid=$('#grid');let set=0;
-const lay=()=>{const ids=SETS[set][1],n=ids.length,w=innerWidth,c=w>1060?3:w>660?2:1;let wide=c===1?0:(c-n%c)%c;if(c===3&&n>12)wide+=3;const every=wide>1?Math.floor(n/wide):n;
-  ids.forEach((id,i)=>T[id].classList.toggle('wide',wide>0&&i%every===0&&i/every<wide));grid.replaceChildren(...ids.map(id=>T[id]))};
-$('#chips').innerHTML=SETS.map((s,i)=>`<button aria-pressed="${!i}">${s[0]}<i>${s[1].length}</i></button>`).join('');
-$$('#chips button').forEach((b,i)=>b.onclick=()=>{set=i;$$('#chips button').forEach(o=>o.setAttribute('aria-pressed',o===b));const go=()=>lay();if(document.startViewTransition&&!still)document.startViewTransition(go);else go()});
-let lw=0;const size=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;lay()}});size.observe(document.body);lay();
+const grid=$('#grid'),gal=$('#gallery'),dock=$('#dock');let at=-1,tiles=[];
+const lay=()=>{const n=tiles.length,w=innerWidth,c=w>1060?3:w>660?2:1;let wide=c===1?0:(c-n%c)%c;if(c===3&&n>=10)wide+=3;const every=wide?Math.floor(n/wide):n;tiles.forEach((t,i)=>t.classList.toggle('wide',wide>0&&i%every===0&&i/every<wide))};
+const icon=w=>`<i style="--c:${w.c}"><svg viewBox="0 0 40 40">${w.i}</svg></i>`;
+// Tiles are built fresh each time, so every card plays from its start.
+function world(k,to){if(k!==at){const w=WORLDS[k],n=WORLDS[(k+1)%WORLDS.length],swap=()=>{tiles=w.g.map(tile);lay();grid.replaceChildren(...tiles);gal.style.setProperty('--w',w.c);gal.dataset.w=w.id;$('#wh').textContent=w.h;$('#wp').textContent=w.p;$('#art').hidden=w.id!=='emails';const x=$('#next');x.style.setProperty('--w',n.c);$('b',x).textContent=n.h;$('i',x)?.remove();x.insertAdjacentHTML('beforeend',icon(n));x.onclick=()=>world((k+1)%WORLDS.length,true);if(to)gal.scrollIntoView({behavior:'instant'})};
+    $$('button',dock).forEach((b,i)=>b.setAttribute('aria-pressed',i===k));document.documentElement.dataset.dir=k>at?'f':'b';const first=at<0;at=k;blob();if(!first&&document.startViewTransition&&!still)document.startViewTransition(swap);else swap()}else if(to)gal.scrollIntoView({behavior:still?'auto':'smooth'});
+  if(to)try{history.replaceState(history.state,'','#'+WORLDS[k].id)}catch{}}
+dock.insertAdjacentHTML('beforeend',WORLDS.map(w=>`<button data-w="${w.id}" style="--c:${w.c}">${icon(w)}<span>${w.n}</span></button>`).join(''));
+const blob=()=>{const b=$$('button',dock)[at],s=$('u',dock);if(!b)return;s.style.left=b.offsetLeft+'px';s.style.width=b.offsetWidth+'px';s.style.background=WORLDS[at].c};
+$$('button',dock).forEach((b,i)=>b.onclick=()=>world(i,true));new ResizeObserver(blob).observe(dock);
+// Icons grow as the pointer comes near.
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!still){dock.onpointermove=e=>$$('button>i',dock).forEach(i=>{const r=i.parentElement.getBoundingClientRect(),d=Math.abs(e.clientX-r.x-28);i.style.scale=1+.42*Math.exp(-d*d/4200)});dock.onpointerleave=()=>$$('button>i',dock).forEach(i=>i.style.scale='')}
+let lw=0;new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;lay()}}).observe(document.body);
+$('#art .arts').innerHTML=WORLDS[3].g.map(id=>`<figure><img src="emails/${id}.gif" width="704" height="428" loading="lazy" alt="${esc(by(id).type)}"><figcaption><b>${esc(by(id).type)}</b><a href="emails/${id}.gif" download>Download GIF</a></figcaption></figure>`).join('');
+{const h=location.hash.slice(1),k=WORLDS.findIndex(w=>w.id===h),j=WORLDS.findIndex(w=>w.g.includes(h));world(k>=0?k:Math.max(0,j),k>=0)}
+addEventListener('hashchange',()=>{const k=WORLDS.findIndex(w=>w.id===location.hash.slice(1));if(k>=0)world(k,true)});
 
 // How a reply arrives: the same chat, held at four moments.
 const G=by('lamp');$('#steps').append(...[['wait','You ask','In your own words.'],['think','It says what it’s doing','So the wait never feels empty.'],['line','It answers in one sentence','You could stop reading here.'],['','Then the interface opens','One thing to look at, one thing to touch.']].map(([s,h,p])=>{const d=document.createElement('div'),c=chat(G,0);if(s)c.dataset.s=s;d.innerHTML=`<div class="fr4"></div><h3>${h}</h3><p>${p}</p>`;$('.fr4',d).append(c);if(s)$('.fr4',d).inert=true;return d}));

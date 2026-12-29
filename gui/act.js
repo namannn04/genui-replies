@@ -50,7 +50,7 @@ draw(root,d){
   const say=()=>{const l=on.map((v,i)=>v?i:-1).filter(i=>i>=0),k=l.join('');num.textContent=!l.length?'Paused':k==='0123456'?'Every day':k==='01234'?'Weekdays':k==='56'?'Weekends':l.length===1?DL[l[0]]:l.length<4?l.map(i=>DAY[i]).join(', '):l.length+' days a week';num.style.fontSize=num.textContent.length>11?'37px':'';sub.textContent=!l.length?'Tap a day to start it again':d.rep.length>1?`From ${hm(h)} to ${hm(h+Math.max(...d.rep))}, every two hours`:`At ${hm(h)}, until you stop it`;inp.style.setProperty('--k',(h-6)/(inp.max-6))};say();
   bt.forEach((b,i)=>b.onclick=()=>{on[i]^=1;pin[i].to=on[i];b.setAttribute('aria-pressed',!!on[i]);say()});inp.oninput=()=>{h=+inp.value;hr.to=h;say()};
   const COMB=Math.PI*.36;// angle on the drum where pins meet the comb
-  tick(root,(t,dt)=>{hr.step(dt);pin.forEach((p,i)=>{if(t>.3+i*.06)p.step(dt)});const A=a0+t*.62;x.clearRect(0,0,W,478);
+  tick(root,(t,dt)=>{hr.step(dt);pin.forEach((p,i)=>{if(t>.3+i*.06)p.step(dt)});const A=still?h/24*Math.PI+1:a0+t*.62;x.clearRect(0,0,W,478);
     // cradle and shadow
     x.fillStyle='#0006';x.beginPath();x.ellipse(190,306,178,16,0,0,TAU);x.fill();
     const wood=x.createLinearGradient(0,284,0,314);wood.addColorStop(0,'#c06a3a');wood.addColorStop(1,'#6e3015');x.fillStyle=wood;rr(x,10,284,360,24,8);x.fill();
