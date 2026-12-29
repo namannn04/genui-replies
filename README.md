@@ -10,6 +10,21 @@ The assistant works out the **kind** of question, not the exact words, and each 
 
 | Kind of question | Interface | File |
 |---|---|---|
+| How big is it, really? | A skyline that zooms out from you to the Burj Khalifa | `gui/know.js` |
+| What if I change the numbers? | Stacks of coins and two sliders | `gui/know.js` |
+| What happened, in order? | A flight through the years | `gui/know.js` |
+| When this happens, do that | Dominoes that set each other off | `gui/act.js` |
+| Do this again and again | A music box with a pin for every day | `gui/act.js` |
+| Remind me when I’m there | A small town and a circle around your home | `gui/act.js` |
+| Do it to all of them | Hundreds of envelopes that sort themselves | `gui/act.js` |
+| Plan it, but ask me first | A sentence with words to change, and a table that sets itself | `gui/back.js` |
+| I know it when I see it | A logo you steer between calm, playful, light and bold | `gui/back.js` |
+| Are you sure about this? | Hold to delete, and watch it turn to dust | `gui/back.js` |
+| Write to our dream clients (ABM) | One mail, a building for each company | `gui/mail.js` |
+| This user hasn’t paid | A shop sign that loses its letters | `gui/mail.js` |
+| Welcome a new user (onboarding) | A balloon that takes off after three steps | `gui/mail.js` |
+| They’re interested, but not ready (nurture) | A plant watered by letters | `gui/mail.js` |
+| Get free users to upgrade (PLG) | A fish that outgrows its bowl | `gui/mail.js` |
 | Bill someone | An invoice that prints, with quantities you can change and a stamp | `gui/paper.js` |
 | File my expenses | Receipts on a desk, scanned and added up | `gui/paper.js` |
 | Check this before I sign | A contract under a magnifying glass, with lines to fix | `gui/paper.js` |
@@ -49,11 +64,15 @@ The assistant works out the **kind** of question, not the exact words, and each 
 
 ## The website
 
-The moving wall at the top uses pictures from `posters/`. The gallery tiles show the live cards. Clicking one opens the player, a phone you can keep chatting in. Every kind has its own link, such as `#inv` or `#globe`. The website's styles are in `site.css`; the cards use `style.css` and `work.css`.
+The moving wall at the top uses pictures from `posters/`. The dock at the bottom moves between five groups: Answers, Actions, Asks back, Emails and Work. They are set in `WORLDS` in `app.js`, and each has a link, such as `#emails`. Clicking a tile opens the player, a phone you can keep chatting in. Every kind has its own link too, such as `#unpaid` or `#globe`. The website's styles are in `site.css`; the cards use `style.css`, `work.css` and `new.css`.
+
+## Email illustrations
+
+`emails/` has the five illustrations as looping GIFs, 704 x 428. `node scripts/gifs.mjs` makes them again from `ART` in `gui/mail.js` (needs Python with Pillow). Some mail apps only show the first frame, so each GIF starts on a frame that works as a still.
 
 ## Add a kind
 
-Call `gui({...})` in a file under `gui/`: `type`, `when`, `h` (card height on a 380 wide stage), `bg`, `ink`, `amb` (page colour behind it), `think`, `hint`, `cue`, `qs` (`[question, sentence, data]`) and `draw(root, data)`. Then add its id to `ORDER`, `ALL`, `SETS` and `COLS` in `app.js`, and save its picture as `posters/<id>.webp`.
+Call `gui({...})` in a file under `gui/`: `type`, `when`, `h` (card height on a 380 wide stage), `bg`, `ink`, `amb` (page colour behind it), `think`, `hint`, `cue`, `qs` (`[question, sentence, data]`) and `draw(root, data)`. Then add its id to `ORDER`, `WORLDS` and `COLS` in `app.js`, and save its picture as `posters/<id>.webp`.
 
 ## Screenshots
 
