@@ -20,7 +20,7 @@ function tick(root,f=()=>{}){live.set(root,{f,on:false,t:still?60:0});seen.obser
 let last=0,Q=1,slow=17;
 requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   slow=lerp(slow,dt*1000,.05);if(slow>24&&Q>.45&&now>2500){Q*=.8;slow=17}
-  for(const[r,l]of live){if(!r.isConnected){live.delete(r);seen.unobserve(r)}else if(l.on){l.t+=dt;l.f(l.t,dt)}}
+  for(const[r,l]of live){if(!r.isConnected){live.delete(r);seen.unobserve(r)}else if(l.on){l.t+=dt;try{l.f(l.t,dt)}catch(e){live.delete(r);console.error(e)}}}
   requestAnimationFrame(loop)});
 
 // Every card is laid out on a stage 380 wide and scaled to fit.

@@ -66,7 +66,7 @@ const L0=[Math.PI+.13,Math.PI+.05],R0=[Math.PI-.13,Math.PI-.05],POSE={
   rest:{y:0,to:0,he:0,aL:[-2.850,-2.950],aR:[2.850,2.950],lL:L0,lR:R0},
   neck:{y:0,to:0,he:.5,aL:[-2.250,2.300],aR:[2.250,-2.300],lL:L0,lR:R0},
   side:{y:0,to:.4,he:.5,aL:[.12,.75],aR:[.55,.95],lL:[Math.PI+.2,Math.PI+.1],lR:R0},
-  toes:{y:0,to:2.350,he:2.750,aL:[Math.PI-.05,Math.PI+.1],aR:[Math.PI+.1,Math.PI+.2],lL:[Math.PI+.06,Math.PI],lR:[Math.PI-.06,Math.PI]},
+  toes:{y:0,to:2.350,he:2.750,aL:[Math.PI+.15,Math.PI+1.250],aR:[Math.PI,Math.PI+1.350],lL:[Math.PI+.06,Math.PI],lR:[Math.PI-.06,Math.PI]},
   lunge:{y:26,to:0,he:.25,aL:[-1.500,-1.520],aR:[1.500,1.520],lL:[Math.PI+.98,Math.PI+.9],lR:[1.980,Math.PI]},
   twist:{y:0,to:-.12,he:-.3,aL:[-1.250,-.1],aR:[1.250,.1],lL:[Math.PI+.25,Math.PI+.1],lR:[Math.PI-.25,Math.PI-.1]}};
 gui({id:'stretch',type:'My body feels stiff',when:'Back pain, stiff neck, too much sitting',h:492,bg:'#ffc9de',ink:'#3b0d2e',amb:'#ffcfe0',think:'Picking a few easy moves',hint:'Copy the moves, or tap one to go to it',

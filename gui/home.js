@@ -83,7 +83,7 @@ draw(root,d){
 /* Will it fit */
 const ROOM={sofa:{n:'The sofa',w:2.1,d:.9,h:.42,c:['#ff7a5c','#e05a3e','#c4452a'],p:[1.900,.55,0]},desk:{n:'The desk',w:1.4,d:.7,h:.72,c:['#f0c48a','#c98a4f','#a86c36'],p:[2.950,1.500,1]}};
 gui({id:'room',type:'Will it fit?',when:'Furniture, luggage, parking, a new fridge',h:500,bg:'linear-gradient(#efe6ff,#d3c0ff)',ink:'#241046',amb:'#d6c6ff',think:'Measuring your room',hint:'Drag it around the room, or turn it',
-cue:/\b(fit in|will .+ fit|where should i (put|place|keep)|arrange my|furniture)\b/i,
+cue:/\b(fit (in|into|through) (the|my|our)|will .+ fit|where should i (put|place|keep)|arrange my|furniture)\b/i,
 qs:[['Will this sofa fit in my room?','Yes, along the back wall. The door still opens.',{k:'sofa'}],['Where should I put my desk?','By the window. You get light, and nobody behind you.',{k:'desk'}]],
 draw(root,d){
   const x=stage(root,500),o=ROOM[d.k],RW=3.6,RD=3.2,U=50,I=(a,b,z=0)=>[186+(a-b)*U*.9,236+(a+b)*U*.47-z*U*1.050],px=sp(1.800,o.p[0],90,14),py=sp(1.700,o.p[1],90,14),rot=sp(o.p[2]?0:1,o.p[2],90,13),bad=sp(0,0,120,18),drop=sp(2.500,0,90,11);let turn=o.p[2],grab=null,FX=[[.05,1.900,1,1.250,'plant'],[2.700,2.250,.8,.8,'table']];if(d.k==='desk')FX=[[.1,1.900,.7,.7,'plant'],[.35,.12,1.900,.85,'bed']];else FX=[[.12,2.350,.6,.6,'plant'],[1.350,1.750,1,.7,'table']];const DOOR=[2.780,2.420,.82,.78];
