@@ -10,6 +10,21 @@ The assistant works out the **kind** of question, not the exact words, and each 
 
 | Kind of question | Interface | File |
 |---|---|---|
+| Am I drinking enough? | A tank you fill, with a duck on it | `gui/well.js` |
+| How was my run? | Your route over a small landscape you can turn | `gui/well.js` |
+| Did I take my tablets? | A pill box with lids that open | `gui/well.js` |
+| My body feels stiff | A friend (and a cat) who stretches with you | `gui/well.js` |
+| What can I cook? | A fridge you throw into a pan | `gui/home.js` |
+| Why is it so expensive? | A house where you switch things off and the bill drops | `gui/home.js` |
+| How do I look after this? | A washing machine, a sweater that shrinks, a cat that wears it | `gui/home.js` |
+| Will it fit? | A room where you drag the sofa around | `gui/home.js` |
+| Where’s my order? | A truck with a happy parcel on the back | `gui/home.js` |
+| Teach me to play this | A guitar you can strum, with sound | `gui/fun.js` |
+| What am I looking at? | The winter sky, with real star positions | `gui/fun.js` |
+| Show me how to make it | A paper plane, fold by fold, that then flies | `gui/fun.js` |
+| Make a card for them | A pop-up card that stands up as it opens | `gui/fun.js` |
+| Who owes what? | A pizza cut into everyone’s share | `gui/fun.js` |
+| Help me pick for someone else | A gift box with three ideas inside | `gui/fun.js` |
 | How big is it, really? | A skyline that zooms out from you to the Burj Khalifa | `gui/know.js` |
 | What if I change the numbers? | Stacks of coins and two sliders | `gui/know.js` |
 | What happened, in order? | A flight through the years | `gui/know.js` |
@@ -64,7 +79,7 @@ The assistant works out the **kind** of question, not the exact words, and each 
 
 ## The website
 
-The moving wall at the top uses pictures from `posters/`. The dock at the bottom moves between five groups: Answers, Actions, Asks back, Emails and Work. They are set in `WORLDS` in `app.js`, and each has a link, such as `#emails`. Clicking a tile opens the player, a phone you can keep chatting in. Every kind has its own link too, such as `#unpaid` or `#globe`. The website's styles are in `site.css`; the cards use `style.css`, `work.css` and `new.css`.
+The moving wall at the top uses pictures from `posters/`. The dock at the bottom moves between eight groups in two sets. The first set is what the assistant does: Answers, Actions, Asks back, Emails. The second is where it helps: Work, Health, Home, Free time. They are set in `WORLDS` in `app.js`, and each has a link, such as `#emails`. Clicking a tile opens the player, a phone you can keep chatting in. Every kind has its own link too, such as `#unpaid` or `#globe`. The website's styles are in `site.css`; the cards use `style.css`, `work.css`, `new.css` and `more.css`.
 
 ## Email illustrations
 
