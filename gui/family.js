@@ -54,7 +54,7 @@ draw(root,d){
 
 /* Bruno tells you what he needs */
 gui({id:'dog',type:'How is my pet doing?',when:'Walks, food, vaccines, grooming',h:488,bg:'#ffcf7a',ink:'#43210b',amb:'#ffdb9e',think:'Asking Bruno',hint:'Tap what he needs, or stroke him',
-cue:/\b(dogs?|puppy|bruno|my (cat|pet)|vet|walk (him|her))\b/i,
+cue:/^(?!.*\blogo\b).*\b(dogs?|puppy|bruno|my (cat|pet)|vet|walk (him|her))\b/i,
 qs:[['When did Bruno last go for a walk?','Five hours ago. He’s been sitting by the door since.',{k:0}],['Is the dog due for a vaccine?','Yes, his rabies shot is due on 9 January.',{k:3}]],
 draw(root,d){
   const x=stage(root,488),[num,sub]=top(root),T=[['Walk','5 hours','since his last walk'],['Food','6:30 pm','is dinner, one and a half cups'],['Bath','9 days','since he smelled nice'],['Vet','9 January','is his rabies shot']],hop=sp(0,0,190,8);let k=0,pet=0;num.style.fontSize='52px';root.style.setProperty('--ca','#43210b');root.style.setProperty('--cb','#ffffff8c');const set=i=>{k=i;num.textContent=T[i][1];sub.textContent=T[i][2];hop.s=9};chips(root,T.map(q=>q[0]),d.k,set);set(d.k);drag(root,(a,b,q)=>{if((q==='move'||q==='down')&&b>150&&b<390)pet=Math.min(2,pet+.25)});root.style.cursor='grab';
@@ -92,7 +92,7 @@ draw(root,d){
 
 /* Dust monsters with jobs to do */
 gui({id:'chore',type:'What needs doing at home?',when:'Chores, tidying, moving out',h:490,bg:'#a9d8ff',ink:'#10294a',amb:'#b9deff',think:'Looking under the sofa',hint:'Tap a dust monster when its job is done',
-cue:/\b(chores?|clean(ing)? (the |my |up the )?(house|flat|kitchen|room|bathroom)|do the dishes|tidy|housework|mop)\b/i,
+cue:/^(?!.*whose turn).*\b(chores?|clean(ing)? (the |my |up the )?(house|flat|kitchen|room|bathroom)|do the dishes|tidy|housework|mop)\b/i,
 qs:[['What chores are left this week?','Four. Dev has two of them, and the dishes can’t wait.',{j:[['Dishes','Dev'],['Floor','You'],['Laundry','Dev'],['Bathroom','Zoya']]}],['Who should clean the kitchen today?','Zoya. You did it on Sunday, and Dev did it on Tuesday.',{j:[['Kitchen','Zoya'],['Dusting','You'],['Bins','Dev'],['Windows','You']]}]],
 draw(root,d){
   const x=stage(root,490),[num,sub]=top(root),[fa,fb]=foot(root,'',''),C={Dev:'#7a3cff',You:'#ff5a36',Zoya:'#0f9f6a'},PO=[[84,330,1.05],[196,250,.86],[214,378,1.1],[318,320,.95]],on=d.j.map(()=>true),z=d.j.map(()=>sp(0,1,90,9)),puff=[],cf=conf(),jump=d.j.map(()=>sp(0,0,160,8));

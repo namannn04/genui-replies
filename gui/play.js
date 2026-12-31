@@ -25,7 +25,7 @@ draw(root,d){
 
 /* Play the last over yourself */
 gui({id:'cric',type:'What’s the score?',when:'Cricket, football, live results',h:490,bg:'#0d2a5c',ink:'#fff',amb:'#b9d2ff',think:'Checking the last ball',hint:'Bowl the next ball',
-cue:/\b(cricket|(the|match|live) score|who(’s|'s| is) (winning|batting)|who won|ipl|world cup|wickets?|overs?|india (vs|versus|need|play))\b/i,
+cue:/\b(cricket|(the|match|live) score|who(’s|'s| is) (winning|batting)|who won|ipl|world cup|wickets?|is india|india (vs|versus|need|play|win))\b/i,
 qs:[['What’s the score?','India need 14 from 6 balls. Four wickets left.',{n:14,s:187,w:6}],['Is India winning?','Just about. Eight to get, and six balls to do it.',{n:8,s:193,w:5}]],
 draw(root,d){
   const x=stage(root,490),[num,sub]=top(root),[fa,fb,bt]=foot(root,'','','Next ball'),pop=conf(),RS=[[4,1,6,2,4,6],[1,4,2,6,4,1]][d.n>10?0:1];let sc=d.s,need=d.n,i=0,a=-1,res=[],done=false,hitR=0,cr=sp(0,0,60,8);const T=.62;

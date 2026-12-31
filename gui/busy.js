@@ -23,7 +23,7 @@ draw(root,d){
 
 /* Two tins and a string */
 gui({id:'cans',type:'Call them for me',when:'Calls, WhatsApp messages, voice notes',h:480,bg:'#8fd8ff',ink:'#0b2d4a',amb:'#aee2ff',think:'Finding the number',hint:'Pluck the string while you wait',
-cue:/\b(call (mum|mom|dad|maa|papa|dev|zoya|meera|rohan|him|her)|(ring|phone) (mum|mom|dad|him|her)|whatsapp|(tell|text|message) (mum|dad|dev|zoya|meera|rohan) )/i,
+cue:/^(?!.*remind me).*\b(call (mum|mom|dad|maa|papa|dev|zoya|meera|rohan|him|her)|(ring|phone) (mum|mom|dad|him|her)|whatsapp|(tell|text|message) (mum|dad|dev|zoya|meera|rohan) )/i,
 qs:[['Call Mum','Ringing. She’s usually free after lunch.',{n:'Mum',s:'Ringing',c:1}],['Tell Dev on WhatsApp I’m running late','Sent. It says you’ll be there in ten minutes.',{n:'Dev',s:'Delivered, just now',m:'Running late, there in 10'}]],
 draw(root,d){
   const x=stage(root,480),[num,sub]=top(root,d.n,d.s),[fa,fb,bt]=foot(root,d.c?'Calling her phone':'He’ll see it soon','','x'),N=41,y=Array(N).fill(0),v=Array(N).fill(0),A=[104,292],Y0=292;let up=0,tm=0,px=null,mg=0;fb.textContent=d.c?'She’ll see it’s you':'I’ll tell you if he replies';bt.textContent=d.c?'Hang up':'Send another';if(d.c)bt.style.background='#e8354f';bt.onclick=()=>{if(!d.c){mg=0;return}if(up<0){up=0;tm=0;bt.textContent='Hang up';bt.style.background='#e8354f';sub.textContent='Ringing'}else{up=-1;bt.textContent='Call again';bt.style.background='#0fa968';sub.textContent='Call ended'}};
@@ -61,7 +61,7 @@ draw(root,d){
 
 /* Pull the sun up to choose when to wake */
 gui({id:'wake',type:'Wake me up',when:'Alarms, early flights, naps',h:486,bg:'#ff9f7a',ink:'#fff',amb:'#ffc4a6',think:'Asking the rooster',hint:'Drag the sun up or down',
-cue:/\b(wake me|alarm|get me up|(up|awake) (by|at) \d)\b/i,
+cue:/^(?!.*\bnap\b).*\b(wake me|alarm|get me up|(up|awake) (by|at) \d)\b/i,
 qs:[['Wake me up at 6','Set for 6:00. Sleep by 10 to get eight hours.',{m:360}],['Set an alarm for my 5 am flight','I’ll wake you at 3:15. The cab comes at 3:45.',{m:195}]],
 draw(root,d){
   const x=stage(root,486),[num,sub]=top(root),[fa,fb,bt]=foot(root,'','','Try the alarm'),lo=180,hi=600,m2=sp(lo,d.m,24,9),HY=330,Y=m=>lerp(HY+34,168,(m-lo)/(hi-lo));let m=d.m,crow=-1,off=false;
@@ -92,7 +92,7 @@ draw(root,d){
 
 /* A server that is literally on fire */
 gui({id:'server',type:'Is something broken?',when:'Websites, servers, payments, outages',h:486,bg:'#101b33',ink:'#fff',amb:'#b3c8f5',think:'Checking every server',hint:'Drag the foam over the fire',
-cue:/\b(server|website (down|slow|up)|site (down|slow|up)|is (the|our|my) (website|site|app|api) |outage|status page|uptime|crash(ed|ing)?)\b/i,
+cue:/\b(server|website (down|slow|up)|site (down|slow|up)|is (the|our|my) (website|site|app|api) |outage|status page|uptime|(server|app|site|website) (has |is |keeps )?crash(ed|es|ing)?)\b/i,
 qs:[['Is our website down?','Yes, for four minutes. One server is too hot. I can restart it now.',{f:[0,1,0]}],['Why is the app so slow today?','Two of three servers are overloaded. Putting them out will fix it.',{f:[1,0,1]}]],
 draw(root,d){
   const x=stage(root,486),[num,sub]=top(root),[fa,fb,bt]=foot(root,'','','Restart it'),RX=[76,190,304],h=d.f.map(f=>sp(0,f,40,10)),fire=[...d.f];let foam=[],sx=60,sy=350,spray=0,auto=false,up=false,sm=[];

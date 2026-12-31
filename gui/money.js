@@ -44,7 +44,7 @@ draw(root,d){
 
 /* Taps that drip money */
 gui({id:'subs',type:'What am I still paying for?',when:'Subscriptions, auto-pay, memberships',h:486,bg:'#0d6e78',ink:'#fff',amb:'#9fe3e0',think:'Finding repeat payments',hint:'Tap a tap to close it',
-cue:/\b(subscriptions?|subscribed|auto.?pay|memberships?)\b/i,
+cue:/^(?!.*cancel (all|every)).*\b(subscriptions?|subscribed|auto.?pay|memberships?)\b/i,
 qs:[['What subscriptions am I paying for?','Five, ₹2,896 a month. You haven’t used two of them since October.',{o:[1,1,1,1,1]}],['Cancel the subscriptions I don’t use','The gym app and the news site are ready to stop. That saves ₹1,248 a month.',{o:[1,1,1,0,0]}]],
 draw(root,d){
   const x=stage(root,486),[num,sub]=top(root),N=[['Films',649,'#ff4d5e'],['Music',119,'#46d17c'],['Cloud',880,'#4d9dff'],['Gym app',899,'#ffb02e'],['News',349,'#c58bff']],on=d.o.map(Boolean),h=on.map(o=>sp(1,+o,150,11)),drops=[],fl=[];let acc=on.map((_,i)=>i*.17);const[fa,fb]=foot(root,'','');
@@ -128,7 +128,7 @@ draw(root,d){
 
 /* Price limbo: can it get under your bar? */
 gui({id:'drop',type:'Is this a good time to buy?',when:'Price drops, sales, deals',h:490,bg:'#2a1052',ink:'#fff',amb:'#e0b0ff',think:'Looking at a year of prices',hint:'Drag the bar to the price you want',
-cue:/\b(price (drop\w*|fall\w*|history)|good time to buy|on sale|discount|deals?|drops? below|gets? cheaper)\b/i,
+cue:/\b(price (drop\w*|fall\w*|history)|good time to buy|on sale|discounts? on|(good|best|any) deals?|drops? below|gets? cheaper)\b/i,
 qs:[['Is it a good time to buy these headphones?','Not yet. They drop to about ₹6,000 in every big sale.',{p:7990,lo:5990,hi:8990,b:6500,s:[6490,5990,6790],w:1}],['Tell me when the shoes drop below ₹4,000','I’m watching. Last year they went that low twice.',{p:4990,lo:3790,hi:5490,b:4000,s:[3990,3790,4490]}]],
 draw(root,d){
   const x=stage(root,490),[num,sub]=top(root),[fa,fb,bt]=foot(root,'','','Watch it'),G=398,mn=d.lo-(d.hi-d.lo)*.25,H=p=>lerp(64,204,(p-mn)/(d.hi-mn)),bar=sp(d.hi,d.b,120,14),shp=sp(d.p,d.p,60,11);let b=d.b,c=still?0:0,ok=false,hitT=-9,watch=false;
@@ -168,7 +168,7 @@ draw(root,d){
 /* The trolley that packs itself */
 const GR={milk:x=>{pg(x,[[-15,-20],[0,-34],[15,-20]],'#dfeaff');bx(x,-15,-20,30,46,2,'#fff');bx(x,-15,-6,30,17,0,'#3f7bff');bx(x,-6,-39,12,7,2,'#ff5a36')},atta:x=>{bx(x,-23,-30,46,58,7,'#e9c48a');bx(x,-23,-30,46,9,[7,7,0,0],'#c99a55');ci(x,0,3,13,'#fff3d6');for(let i=-1;i<2;i++)el(x,i*5,3-Math.abs(i)*2,2.500,7,'#d08a2c',i*.4)},egg:x=>{for(let i=0;i<3;i++)el(x,-15+i*15,-6,7.500,10,i%2?'#ffe3c6':'#fff3e4');bx(x,-26,-4,52,20,[3,3,8,8],'#8a93b8')},ban:x=>{for(let i=0;i<3;i++){x.strokeStyle=['#e8b01e','#ffcf33','#ffdf6b'][i];x.lineWidth=10;x.beginPath();x.arc(4,-16-i*2,24-i*3,.5+i*.12,2.300+i*.14);x.stroke()}ci(x,-15,4,3.500,'#6b4a12')},tom:x=>{for(const[a,b]of[[-10,6],[11,5],[0,-9]]){ci(x,a,b,11.500,'#f0402e');ci(x,a-4,b-4,3,'#ff9a86');for(let i=0;i<5;i++)el(x,a+Math.cos(i*1.257)*4,b-9+Math.sin(i*1.257)*2,4,1.800,'#2f9e4f',i*1.257)}},soap:x=>{bx(x,-13,-20,26,46,8,'#3fc9b8');bx(x,-6,-32,12,13,2,'#fff');bx(x,-12,-37,20,7,3,'#fff');bx(x,-13,-4,26,16,0,'#fff')},choc:x=>{at(x,0,0,()=>{bx(x,-13,-26,26,50,3,'#7a3cff');bx(x,-13,-26,26,14,[3,3,0,0],'#5c2c16');bx(x,-9,-22,8,7,1,'#7a4024');bx(x,1,-22,8,7,1,'#7a4024')},.2)},rice:x=>{bx(x,-20,-26,40,52,6,'#ff8a5c');bx(x,-12,-12,24,24,4,'#fff');for(let i=0;i<6;i++)el(x,-6+(i%3)*6,-4+Math.floor(i/3)*8,2,3.500,'#e0a55c',.4)}};
 gui({id:'cart',type:'Make my shopping list',when:'Groceries, stationery, party supplies',h:490,bg:'#ffe58a',ink:'#3d2600',amb:'#ffedb0',think:'Checking what ran out',hint:'Tap anything to take it out',
-cue:/\b(grocer(y|ies)|shopping list|(buy|order) (milk|bread|vegetables|the usual)|supermarket|ran out|run out of)\b/i,
+cue:/^(?!.*remind me).*\b(grocer(y|ies)|shopping list|(buy|order) (milk|bread|vegetables|the usual)|supermarket|ran out|run out of)\b/i,
 qs:[['Make my grocery list','Eight things, ₹1,214. I added atta, it runs out on Friday.',{i:[['milk','Milk',68],['atta','Atta, 5 kg',285],['egg','Eggs, 12',96],['ban','Bananas',60],['tom','Tomatoes',45],['soap','Hand wash',110],['choc','Chocolate',150],['rice','Rice, 5 kg',400]]}],['Order the usual vegetables and milk','In the trolley. It can be here by 7 pm.',{i:[['milk','Milk',68],['tom','Tomatoes',45],['ban','Bananas',60],['egg','Eggs, 12',96]]}]],
 draw(root,d){
   const x=stage(root,490),[num,sub]=top(root),[fa,fb,bt]=foot(root,'','','Order it'),on=d.i.map(()=>true),n=d.i.length,big=n<5,pos=d.i.map((_,i)=>big?[122+i*56,306]:[128+(i%4)*52+(i>3?6:0),i>3?258:318]),P=pos.map((p,i)=>({x:sp(p[0],p[0],70,11),y:sp(-60,p[1],58,11),r:sp(1,0,40,8)}));let away=0,done=false;

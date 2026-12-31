@@ -37,7 +37,7 @@ draw(root,d){
 
 /* First aid: cool water, and a clock that waits for you */
 gui({id:'burn',type:'What do I do right now?',when:'Burns, cuts, fever, a fall',h:490,bg:'#ffe0d4',ink:'#4a1410',amb:'#ffd2c4',think:'Finding first aid steps',hint:'Drag the hand under the water',
-cue:/\b(burn(t|ed|s)?|scald\w*|first aid|bleeding|i cut my|touched (a|the) hot|fever|emergency|sprain\w*)\b/i,
+cue:/\b(burn(t|ed|s)?|scald\w*|first aid|bleeding|i cut my (finger|hand|foot|leg|arm|knee|toe|thumb)|touched (a|the) hot|fever|emergency|sprain\w*)\b/i,
 qs:[['I burnt my hand on a pan. What do I do?','Hold it under cool running water for 20 minutes. No ice, no toothpaste.',{}],['My son touched a hot iron','Cool running water now, for 20 minutes. See a doctor if it blisters.',{kid:1}]],
 draw(root,d){
   const x=stage(root,490),[num,sub]=top(root,'20:00','under cool running water'),[fa,fb,bt]=foot(root,'','','Not that'),hx0=sp(330,330,50,11),hy=sp(330,300,50,11);let left=1200,ok=0,held=false,mine=false,cool=0,p=0;const NO=[['No ice','It can hurt the skin more'],['No toothpaste','It traps the heat inside'],['No butter','It traps the heat inside'],['See a doctor','if it’s bigger than your palm, or on the face']];fa.textContent='Start now';fb.textContent='Every minute helps';bt.textContent='What else?';bt.onclick=()=>{const q=NO[p++%4];fa.textContent=q[0];fb.textContent=q[1];fb.animate?.([{opacity:0},{opacity:.75}],300)};
@@ -80,7 +80,7 @@ draw(root,d){
 
 /* The bar bends with the weight */
 gui({id:'lift',type:'How much should I lift?',when:'Gym, sets, running plans',h:488,bg:'#d9ccff',ink:'#22104f',amb:'#d5c6ff',think:'Looking at Tuesday’s workout',hint:'Add or remove plates',
-cue:/\b(lift|gym|squats?|dead.?lifts?|bench press|weights?|reps|sets)\b/i,
+cue:/\b(lift|gym(?! hour)|squats?|dead.?lifts?|bench press|weights?|reps|sets)\b/i,
 qs:[['How much should I squat today?','Try 45 kilos. Tuesday’s 40 looked easy, three sets of ten.',{w:45,l:40}],['Can I lift 80 kilos yet?','Not this week. Add five kilos each week and you’re there in March.',{w:80,l:45}]],
 draw(root,d){
   const x=stage(root,488),[num,sub]=top(root),b=sp(0,0,40,7),y=sp(0,0,60,9),sh=sp(0,0,200,8);let w=d.w,rep=0,ph=0;html(root,'<div class="foot"><div><b class="fa"></b><span class="fb"></span></div><div class="pm"><button aria-label="Lighter">−</button><button aria-label="Heavier">+</button></div></div>');$('.foot',root).style.color='#fff';const fa=$('.fa',root),fb=$('.fb',root),[mi,pl]=$$('.pm button',root);
