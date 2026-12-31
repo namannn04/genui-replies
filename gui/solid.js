@@ -32,11 +32,13 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-R)/R.x;vec3 w=normalize(tg-ro),u=normali
  vec3 c=bg;if(tf<30.){vec3 p=ro+rd*tf;float d=length(p.xz-tg.xz),f=smoothstep(7.5,2.5,d);if(f>0.){float sh=shd(p+vec3(0.,.02,0.)),a=occ(p,vec3(0.,1.,0.));c=bg*mix(vec3(1.),mix(bg*.62+.06,vec3(1.),sh),f*.72)*mix(1.,mix(.62,1.,a),f);}}
  float al=hit>.5?1.:clamp(1.-bst,0.,1.);float th=hit>.5?s:tb;if(al>0.&&th<tf+.02)c=mix(c,lit(ro+rd*th,rd),al);
  c+=(h2(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(c,1.);}`;
+// In the gallery many 3D cards are on screen at once, so they take turns: about two are drawn in each frame.
+let ids=0,frame=0,now2=0,seen=0,active=1;const turn=id=>{const n=document.timeline.currentTime;if(n!==now2){now2=n;frame++;active=seen||1;seen=0}seen++;return(frame+id)%Math.ceil(active/2)===0};
 // o: src (GLSL), u (uniform names), h, b0 and b1 (top and bottom colour), at (what the camera looks at), d (distance), yaw, pitch, lens, floor, free (drag to turn)
 // x and w: draw into a canvas you already have, such as the picture inside an email
 return(root,o)=>{const W=o.w||380,x=o.x||stage(root,o.h),c=document.createElement('canvas');c.width=W*2;c.height=o.h*2;const y=c.getContext('2d');y.scale(2,2);
  const src=LIB+Object.entries(o.u||{}).map(([k,v])=>v instanceof HTMLCanvasElement?`uniform sampler2D ${k};`:`uniform ${v.length?'vec'+v.length:'float'} ${k};`).join('')+o.src+END.replace('STEPS',o.steps||84),b0=rgb(o.b0),b1=rgb(o.b1);
- const yw=K.sp(0,0,40,10),pt=K.sp(0,0,40,10);let ok=false,ty=0,tp=0,cost=0,next=0;
+ const yw=K.sp(0,0,40,10),pt=K.sp(0,0,40,10);const id=ids++;let ok=false,ty=0,tp=0,cost=0,next=0;
  if(!still)root.addEventListener('pointermove',e=>{const r=root.getBoundingClientRect();yw.to=ty+((e.clientX-r.x)/r.width-.5)*-.5;pt.to=tp+((e.clientY-r.y)/r.height-.5)*.24});root.addEventListener('pointerleave',()=>{yw.to=ty;pt.to=tp});
  const self={x,yaw:o.yaw||0,pitch:o.pitch??.28,d:o.d||8,at:o.at||[0,1.4,0],turn(a,b=0){ty+=a;tp=clamp(tp+b,-.5,.7);yw.to=ty;pt.to=tp},
   // Where a point in the scene lands on the card, for labels drawn on top.
@@ -44,7 +46,7 @@ return(root,o)=>{const W=o.w||380,x=o.x||stage(root,o.h),c=document.createElemen
   draw(t,dt){const a=self.yaw+K.st(yw,dt),b=self.pitch+K.st(pt,dt),D=self.d,g=self.at,r=[g[0]+Math.sin(a)*Math.cos(b)*D,g[1]+Math.sin(b)*D,g[2]+Math.cos(a)*Math.cos(b)*D],w=g.map((v,i)=>(v-r[i])/D),ul=Math.hypot(w[2],w[0]),u=[-w[2]/ul,0,w[0]/ul];self.cam={r,w,u,v:[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]]};
    // In the gallery many cards move at once, so there each 3D card draws every second frame.
    // A slow machine gets fewer 3D frames instead of a stuck page.
-   const now=performance.now();if(!ok||window.HQ||now>next){const g2=GL(y,src,{t,B0:b0,B1:b1,ro:r,tg:g,F:o.lens||2.6,fl:o.floor===false?0:1,...o.u},W,o.h,window.HQ?2:o.q||1.45);if(g2!=null){ok=g2;const e=performance.now(),c2=e-now;cost=lerp(cost,c2,.3);next=e+(cost>9?cost*1.6:root.closest('dialog')?0:20)}}
+   const now=performance.now(),big=root.closest('dialog'),mine=big||turn(id);if(!ok||window.HQ||mine&&now>next){const g2=GL(y,src,{t,B0:b0,B1:b1,ro:r,tg:g,F:o.lens||2.6,fl:o.floor===false?0:1,...o.u},W,o.h,window.HQ?2:o.q||1.45);if(g2!=null){ok=g2;const e=performance.now(),c2=e-now;cost=lerp(cost,c2,.3);next=e+(cost>9?cost*1.6:root.closest('dialog')?0:20)}}
    if(ok)x.drawImage(c,0,0,W,o.h);else{x.fillStyle=K.gr(x,0,o.h,o.b0,o.b1);x.fillRect(0,0,W,o.h)}return ok}};
  if(o.free)drag(root,(X,Y,k,e)=>{if(k==='down')self.p=[X,Y];if(k==='move'&&self.p){self.turn((X-self.p[0])*-.012,(Y-self.p[1])*.007);self.p=[X,Y]}});
  return self}})();
