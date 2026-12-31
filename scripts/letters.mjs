@@ -23,7 +23,14 @@ f[0].save(sys.argv[2]+'.jpg',quality=88,optimize=True,progressive=True)
 w,h=f[0].size;k=f[::7];m=Image.new('RGB',(w,h*len(k)))
 for i,a in enumerate(k):m.paste(a,(0,h*i))
 # small bright parts would lose their colour in a shared palette, so they count extra
-s=[c for a in k for c in a.resize((w//4,h//4)).getdata() if max(c)-min(c)>95]
+import colorsys
+hue={}
+for a in k:
+  for c in a.resize((w//4,h//4)).getdata():
+    if max(c)-min(c)>85:hue.setdefault(int(colorsys.rgb_to_hsv(*[v/255 for v in c])[0]*12),[]).append(c)
+s=[]
+for v in hue.values():
+  if len(v)>60:s+=(v*(6000//len(v)+1))[:6000]
 if s:
   s=(s*(w*h//len(s)//2+1))[:w*h*2];e=Image.new('RGB',(w,h*len(k)+len(s)//w));e.paste(m,(0,0));t=Image.new('RGB',(w,len(s)//w));t.putdata(s[:w*(len(s)//w)]);e.paste(t,(0,h*len(k)));m=e
 pal=m.quantize(160,method=Image.Quantize.MEDIANCUT)
