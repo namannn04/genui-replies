@@ -15,7 +15,10 @@ const WAIT={water:2600,run:6200,meds:2000,stretch:2400,cook:3600,power:3000,wash
   thali:2600,blood:2600,burn:2600,streak:2600,lift:2400,
   dome:3200,cans:3000,wait:1200,wake:2600,hire:2600,server:1300,bug:1800,posts:2600,
   film:1500,cric:2100,photo:2600,launch:7600,invite:6200,survey:5400,winback:2400,
-  egg:2600,cake:2200,cube:1900,gold:2600,vault:2600,tooth:2300,heart:3200,mug:2400,chess:2000,dna:2600,paint:3000,runway:2200,snow:2600,ripe:4600,odds:3300,flat:9500,beat:2300,stock:3000,seat:3000};
+  egg:2600,cake:2200,cube:1900,gold:2600,vault:2600,tooth:2300,heart:3200,mug:2400,chess:2000,dna:2600,paint:3000,runway:2200,snow:2600,ripe:4600,odds:3300,flat:9500,beat:2300,stock:3000,seat:3000,
+  hole:1500,tide:2000,air:4200,pond:2600,volt:2000,eyes:3900,xray:4300,deep:4200,wifi:1800,loud:3200,quake:2600,
+  full:4200,sands:2600,hair:2700,kite:3200,funnel:2600,poll:4600,carrom:2300,bday:5200,cover:3600,
+  inbox:1400,wear:2600,tie:3900,scam:3000,worth:5000,race:2300,metro:4600,charge:4400,sorry:3400,digest:1500,refer:2700};
 await Promise.all([first,...await Promise.all([1,2,3].map(open))].map(async p=>{for(let j;j=jobs.shift();){const[id,i]=j;
   await p.evaluate(([id,i])=>{const c=chat(GUIS.find(g=>g.id===id),i);c.style.width='412px';document.body.replaceChildren(c);document.documentElement.style.background=document.body.style.background='transparent'},[id,i]);
   await p.waitForTimeout(WAIT[id]||2400);

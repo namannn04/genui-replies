@@ -4,7 +4,7 @@ const{sp,st,mix,ci,el,pg,bx,ln,arc,pa,tx,gr,glow,at,conf,hit,top,foot,range,chip
 
 /* The egg shows you what each minute does */
 gui({id:'egg',type:'How long do I cook it?',when:'Eggs, rice, pasta, steak',h:490,bg:'#ffd9b0',ink:'#4a1f0a',amb:'#ffe0bf',think:'Putting water on',hint:'Slide the minutes and watch the yolk',
-cue:/\b(boil(ed)? (an? |the )?eggs?|eggs?|how long (do i|should i|to) (boil|cook|bake|fry|steam)|al dente|soft.?boiled|hard.?boiled)\b/i,
+cue:/^(?!.*how long\?).*\b(boil(ed)? (an? |the )?eggs?|eggs?|how long (do i|should i|to) (boil|cook|bake|fry|steam)|al dente|soft.?boiled|hard.?boiled)\b/i,
 qs:[['How long do I boil an egg?','Six and a half minutes. The white sets and the yolk stays soft.',{m:6.5}],['Hard boiled eggs for a salad','Ten minutes, then straight into cold water.',{m:10}]],
 draw(root,d){
   const u={k:.4,r:0,bl:0},v=sp(4,d.m,26,9),s3=solid(root,{h:490,b0:'#ffe6c9',b1:'#ffb87a',at:[0,1.62,0],d:8.6,yaw:-.22,pitch:.16,u,src:`

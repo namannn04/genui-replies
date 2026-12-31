@@ -51,7 +51,7 @@ void skin(float m,vec3 p,vec3 n,inout vec3 c,inout vec4 k){k=vec4(.95,0.,0.,.35)
 
 /* The mug shows what is still in you */
 gui({id:'mug',type:'Can I have another one?',when:'Coffee, tea, sugar, screen time',h:490,bg:'#ffcf8f',ink:'#3d1c08',amb:'#ffdfb5',think:'Counting today’s cups',hint:'Slide the clock to see how much is left',
-cue:/\b(coffee|caffeine|espresso|another (cup|tea|chai)|chai|tea (after|before|at))\b/i,
+cue:/^(?!.*\b(order|spanish|french)\b).*\b(coffee|caffeine|espresso|another (cup|tea|chai)|chai|tea (after|before|at))\b/i,
 qs:[['Can I have a coffee at 4 pm?','A small one. Half of it will still be in you at 9.',{h:16}],['When will this coffee wear off?','Around one in the morning. Two cups today, the last one at 2.',{h:21}]],
 draw(root,d){
   const u={lv:1,sl:0,bl:0,sw:0},v=sp(1,1,26,9),s3=solid(root,{h:490,b0:'#ffe2b8',b1:'#ffb35c',at:[.1,1.45,0],d:8.4,yaw:-.3,pitch:.3,u,src:`
@@ -143,7 +143,7 @@ void skin(float m,vec3 p,vec3 n,inout vec3 c,inout vec4 k){k=vec4(.2,0.,0.,.2);i
 
 /* Shake it to see the weekend */
 gui({id:'snow',type:'Will it snow there?',when:'Hill trips, beaches, monsoon weekends',h:490,bg:'#2f6fe0',ink:'#fff',amb:'#bcd6ff',think:'Calling the mountains',hint:'Shake the globe',
-cue:/\b(snow(ing|fall)?|manali|shimla|gulmarg|auli|ski(ing)?|hill station)\b/i,
+cue:/\b(snow(ing|fall)?|gulmarg|auli|ski(ing)?|hill station)\b/i,
 qs:[['Will it snow in Manali this weekend?','Yes, on Saturday night. About 12 cm, so carry chains for the car.',{n:'12 cm',s:'Saturday night, −4°',a:'Good for a snowman',b:'Roads may close till 10 am'}],['Is Gulmarg good for skiing right now?','Very. There’s 80 cm on the ground and fresh snow tonight.',{n:'80 cm',s:'on the slopes, −7°',a:'All lifts are open',b:'Go before 11 am'}]],
 draw(root,d){
   const u={tl:0,lt:1},s3=solid(root,{h:490,b0:'#6fa8ff',b1:'#2459c4',at:[0,1.75,0],d:9.4,yaw:-.2,pitch:.16,u,q:1.5,src:`
