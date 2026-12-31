@@ -1,7 +1,7 @@
 {
 const by=id=>GUIS.find(g=>g.id===id);
 // The logic: read the kind of question, not the exact words. First match wins, so narrow kinds come first.
-const ORDER=['pig','drop','tug','cart','emi','tax','subs','port','cash','popup','parcel','gift','split','stretch','meds','run','room','cook','power','wash','chord','stars','plane','abm','unpaid','onboard','nurture','plg','after','near','save','sched','water','bulk','hold','party','taste','tall','time','tone','inv','rcpt','clause','sign','deck','xls','zones','meet','who','gantt','bars','say','breathe','timer','pass','lamp','trip','inside','orb','stack','cross','day','cab','globe','tiles','sleep','sky','drum'];
+const ORDER=['train','pack','fuel','park','fare','papers','pig','drop','tug','cart','emi','tax','subs','port','cash','popup','parcel','gift','split','stretch','meds','run','room','cook','power','wash','chord','stars','plane','abm','unpaid','onboard','nurture','plg','after','near','save','sched','water','bulk','hold','party','taste','tall','time','tone','inv','rcpt','clause','sign','deck','xls','zones','meet','who','gantt','bars','say','breathe','timer','pass','lamp','trip','inside','orb','stack','cross','day','cab','globe','tiles','sleep','sky','drum'];
 function route(q){for(const id of ORDER){const g=by(id);if(g.cue.test(q))return g}}
 function answer(q){
   for(const g of GUIS){const own=g.qs.find(x=>x[0].toLowerCase()===q.toLowerCase());if(own)return{g,c:own}}
@@ -23,7 +23,7 @@ const WORLDS=[
    i:'<path class="ht" d="M20 35Q3 24 4 14 6 5 13 5q5 0 7 5 2-5 7-5 7 0 9 9 1 10-16 21z"/>'},
   {id:'home',n:'Home',c:'#ffd76a',h:'Around the house',p:'Dinner, laundry, the electricity bill, and whether that sofa will ever fit.',s:[['The house',['wash','cook','power','room']]],
    i:'<path d="M3 20L20 5l17 15h-5v15H8V20z"/><rect class="dr" x="16" y="23" width="8" height="12" rx="1"/>'},
-  {id:'travel',n:'Travel',c:'#7fdcd6',h:'On the way there',p:'Bags, tickets, trains, and whether you’ll make it on time.',s:[['Getting there',['cab']],['Before you go',['trip','pass']]],
+  {id:'travel',n:'Travel',c:'#7fdcd6',h:'On the way there',p:'Bags, tickets, trains, and whether you’ll make it on time.',s:[['Getting there',['train','fuel','cab','park']],['Before you go',['pack','fare','papers','trip','pass']]],
    i:'<path d="M9 13h22q5 0 5 5v12q0 5-5 5H9q-5 0-5-5V18q0-5 5-5z"/><path class="hd" d="M14 13V9q0-3 3-3h6q3 0 3 3v4" style="fill:none;stroke:currentColor;stroke-width:3.500"/><path class="k" d="M12 14v20M28 14v20"/>'},
   {id:'free',n:'Free time',c:'#9fe07a',h:'After six in the evening',p:'Music, games, paper planes, and the people you spend it with.',s:[['Tonight',['orb']],['Make something',['popup','plane']]],
    i:'<path class="pz" d="M4 21L37 5 26 35l-7-10z"/><path class="k" d="M19 25L35 7"/>'}];
