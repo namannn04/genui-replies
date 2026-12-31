@@ -33,7 +33,8 @@ void main(){vec2 uv=(gl_FragCoord.xy*2.-R)/R.x;vec3 w=normalize(tg-ro),u=normali
  float al=hit>.5?1.:clamp(1.-bst,0.,1.);float th=hit>.5?s:tb;if(al>0.&&th<tf+.02)c=mix(c,lit(ro+rd*th,rd),al);
  c+=(h2(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(c,1.);}`;
 // o: src (GLSL), u (uniform names), h, b0 and b1 (top and bottom colour), at (what the camera looks at), d (distance), yaw, pitch, lens, floor, free (drag to turn)
-return(root,o)=>{const x=stage(root,o.h),c=document.createElement('canvas');c.width=W*2;c.height=o.h*2;const y=c.getContext('2d');y.scale(2,2);
+// x and w: draw into a canvas you already have, such as the picture inside an email
+return(root,o)=>{const W=o.w||380,x=o.x||stage(root,o.h),c=document.createElement('canvas');c.width=W*2;c.height=o.h*2;const y=c.getContext('2d');y.scale(2,2);
  const src=LIB+Object.entries(o.u||{}).map(([k,v])=>v instanceof HTMLCanvasElement?`uniform sampler2D ${k};`:`uniform ${v.length?'vec'+v.length:'float'} ${k};`).join('')+o.src+END.replace('STEPS',o.steps||84),b0=rgb(o.b0),b1=rgb(o.b1);
  const yw=K.sp(0,0,40,10),pt=K.sp(0,0,40,10);let ok=false,ty=0,tp=0,cost=0,next=0;
  if(!still)root.addEventListener('pointermove',e=>{const r=root.getBoundingClientRect();yw.to=ty+((e.clientX-r.x)/r.width-.5)*-.5;pt.to=tp+((e.clientY-r.y)/r.height-.5)*.24});root.addEventListener('pointerleave',()=>{yw.to=ty;pt.to=tp});

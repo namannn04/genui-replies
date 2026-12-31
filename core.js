@@ -52,7 +52,7 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n2(p);p=mat2(1.6,1.2
   return(x,frag,u,w,h,q=1)=>{if(g.isContextLost())return null;q*=Q;const vw=Math.round(w*q),vh=Math.round(h*q);let p=progs.get(frag);
     if(!p){p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,HEAD+frag));g.bindAttribLocation(p,0,'a');g.linkProgram(p);p.u={};progs.set(frag,p)}
     // Big shaders compile in the background; until one is ready the caller gets null and draws nothing.
-    if(!p.ok){if(par&&q>0&&!g.getProgramParameter(p,par.COMPLETION_STATUS_KHR))return null;p.ok=1;if(!g.getProgramParameter(p,g.LINK_STATUS))console.error(g.getProgramInfoLog(p),...g.getAttachedShaders(p).map(o=>g.getShaderInfoLog(o)))}
+    if(!p.ok){if(par&&q>0&&!g.getProgramParameter(p,par.COMPLETION_STATUS_KHR))return null;p.ok=1;if(!g.getProgramParameter(p,g.LINK_STATUS)&&!g.isContextLost())console.error(g.getProgramInfoLog(p),...g.getAttachedShaders(p).map(o=>g.getShaderInfoLog(o)))}
     g.useProgram(p);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.viewport(0,0,vw,vh);
     for(const k in u={R:[vw,vh],...u}){const v=u[k],l=p.u[k]??=g.getUniformLocation(p,k);
       if(v instanceof HTMLCanvasElement){if(!tex.has(v)){const T=g.createTexture();tex.set(v,T);g.bindTexture(g.TEXTURE_2D,T);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,v);for(const[a,b]of[[g.TEXTURE_WRAP_S,g.REPEAT],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]])g.texParameteri(g.TEXTURE_2D,a,b)}g.bindTexture(g.TEXTURE_2D,tex.get(v));if(v.fresh){v.fresh=false;g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,v)}}
