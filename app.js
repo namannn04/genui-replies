@@ -1,7 +1,7 @@
 {
 const by=id=>GUIS.find(g=>g.id===id);
 // The logic: read the kind of question, not the exact words. First match wins, so narrow kinds come first.
-const ORDER=['train','pack','fuel','park','fare','papers','pig','drop','tug','cart','emi','tax','subs','port','cash','popup','parcel','gift','split','stretch','meds','run','room','cook','power','wash','chord','stars','plane','abm','unpaid','onboard','nurture','plg','after','near','save','sched','water','bulk','hold','party','taste','tall','time','tone','inv','rcpt','clause','sign','deck','xls','zones','meet','who','gantt','bars','say','breathe','timer','pass','lamp','trip','inside','orb','stack','cross','day','cab','globe','tiles','sleep','sky','drum'];
+const ORDER=['baby','tale','dog','leaf','quiz','exam','choc','moon','gram','cafe','algebra','train','pack','fuel','park','fare','papers','pig','drop','tug','cart','emi','tax','subs','port','cash','popup','parcel','gift','split','stretch','meds','run','room','cook','power','wash','chord','stars','plane','abm','unpaid','onboard','nurture','plg','after','near','save','sched','water','bulk','hold','party','taste','tall','time','tone','inv','rcpt','clause','sign','deck','xls','zones','meet','who','gantt','bars','say','breathe','timer','pass','lamp','trip','inside','orb','stack','cross','day','cab','globe','tiles','sleep','sky','drum'];
 function route(q){for(const id of ORDER){const g=by(id);if(g.cue.test(q))return g}}
 function answer(q){
   for(const g of GUIS){const own=g.qs.find(x=>x[0].toLowerCase()===q.toLowerCase());if(own)return{g,c:own}}
@@ -9,7 +9,7 @@ function answer(q){
 
 // Nine groups in two sets: what the assistant does, and where in your day it helps. Each group has smaller parts to filter by.
 const WORLDS=[
-  {id:'answers',n:'Answers',c:'#8fc7ff',h:'Answers you can play with',p:'The things you’d ask any chatbot. You get something to move, not a paragraph to read.',s:[['The world',['tall','time','sky','inside','stars','globe','stack']],['Learning',['say','chord']]],
+  {id:'answers',n:'Answers',c:'#8fc7ff',h:'Answers you can play with',p:'The things you’d ask any chatbot. You get something to move, not a paragraph to read.',s:[['The world',['tall','time','sky','inside','stars','globe','stack']],['Learning',['quiz','moon','choc','algebra','exam','gram','cafe','say','chord']]],
    i:'<rect x="6" y="20" width="6" height="14" rx="2"/><rect x="15" y="13" width="6" height="21" rx="2"/><rect x="24" y="7" width="6" height="27" rx="2"/>'},
   {id:'actions',n:'Actions',c:'#ffcf4d',h:'It does the work for you',p:'Reminders, repeating jobs, chains that start by themselves, and a question back when it needs one.',s:[['By itself',['after','sched','near','bulk']],['Right now',['timer','day','lamp']],['Asks you first',['party','hold','gift','taste','drum']]],
    i:'<rect x="6" y="9" width="6" height="25" rx="2"/><rect x="17" y="9" width="6" height="25" rx="2"/><rect x="28" y="9" width="6" height="25" rx="2"/>'},
@@ -21,7 +21,7 @@ const WORLDS=[
    i:'<ellipse cx="20" cy="30" rx="14" ry="5.500"/><path d="M6 22.500v7.500M34 22.500v7.500"/><ellipse cx="20" cy="22" rx="14" ry="5.500"/><path class="k" d="M6 23.500q0 5.500 14 5.500t14-5.500"/><g class="cn"><ellipse cx="20" cy="12" rx="14" ry="5.500"/><path class="k" d="M13 12h14"/></g>'},
   {id:'health',n:'Health',c:'#ff9dbd',h:'Looking after yourself',p:'Water, sleep, tablets, a run, and a stretch for the back that hurts from sitting.',s:[['Moving',['stretch','run']],['Every day',['water','meds','sleep']],['When you’re worried',['breathe']]],
    i:'<path class="ht" d="M20 35Q3 24 4 14 6 5 13 5q5 0 7 5 2-5 7-5 7 0 9 9 1 10-16 21z"/>'},
-  {id:'home',n:'Home',c:'#ffd76a',h:'Around the house',p:'Dinner, laundry, the electricity bill, and whether that sofa will ever fit.',s:[['The house',['wash','cook','power','room']]],
+  {id:'home',n:'Home',c:'#ffd76a',h:'Around the house',p:'Dinner, laundry, the electricity bill, and whether that sofa will ever fit.',s:[['The house',['cook','wash','power','room']],['Family',['baby','tale','dog','leaf']]],
    i:'<path d="M3 20L20 5l17 15h-5v15H8V20z"/><rect class="dr" x="16" y="23" width="8" height="12" rx="1"/>'},
   {id:'travel',n:'Travel',c:'#7fdcd6',h:'On the way there',p:'Bags, tickets, trains, and whether you’ll make it on time.',s:[['Getting there',['train','fuel','cab','park']],['Before you go',['pack','fare','papers','trip','pass']]],
    i:'<path d="M9 13h22q5 0 5 5v12q0 5-5 5H9q-5 0-5-5V18q0-5 5-5z"/><path class="hd" d="M14 13V9q0-3 3-3h6q3 0 3 3v4" style="fill:none;stroke:currentColor;stroke-width:3.500"/><path class="k" d="M12 14v20M28 14v20"/>'},
