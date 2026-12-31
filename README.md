@@ -169,6 +169,18 @@ The assistant works out the **kind** of question, not the exact words, and each 
 | Say sorry to our customers | A robot mopping up what went wrong | `gui/mail.js` |
 | Write our newsletter | A paper round past your door | `gui/mail.js` |
 | Ask them to bring a friend | A very good high five | `gui/mail.js` |
+| Send the results to investors | Four columns, as tall as the numbers | `gui/letters.js` |
+| Follow up on a proposal | A table, and the chair kept for them | `gui/letters.js` |
+| Remind them it’s about to end | A ring that closes as the days run out | `gui/letters.js` |
+| Tell them about a new sign-in | A padlock that answers yes or no | `gui/letters.js` |
+| Send round what we decided | Three stones, one for each decision | `gui/letters.js` |
+| Offer them the job | A badge with their name already on it | `gui/letters.js` |
+| Invite them to our webinar | A studio microphone that comes on air | `gui/letters.js` |
+| Tell users what’s new | A board where the new piece drops in | `gui/letters.js` |
+| Show them how it worked for others | A cable that untangles until the light comes on | `gui/letters.js` |
+| Confirm that they’ve paid | A coin that lands and settles | `gui/letters.js` |
+| Look back on the year together | A year in layers of paper | `gui/letters.js` |
+| Introduce two people | An arch and its keystone | `gui/letters.js` |
 
 ## Every reply follows the same order
 
@@ -181,9 +193,11 @@ The assistant works out the **kind** of question, not the exact words, and each 
 
 The moving wall at the top picks 60 cards from `posters/` by itself. The dock at the bottom moves between nine groups in two sets. The first set is what the assistant does: Answers, Actions, Emails. The second is where it helps: Work, Money, Health, Home, Travel, Free time. Each group has named parts, and the buttons above the tiles filter by part. They are set in `WORLDS` in `app.js`, and each group has a link, such as `#emails`. Clicking a tile opens the player, a phone you can keep chatting in. Every kind has its own link too, such as `#unpaid` or `#globe`. The website's styles are in `site.css`; the cards use `style.css`, `work.css`, `new.css`, `more.css` and `kit.css`.
 
-## Email illustrations
+## Email pictures
 
-`emails/` has the twelve illustrations as looping GIFs, 704 x 428. `node scripts/gifs.mjs` makes them again (add names to redo only some) from `ART` in `gui/mail.js` (needs Python with Pillow). Some mail apps only show the first frame, so each GIF starts on a frame that works as a still.
+`gui/letters.js` has twelve emails for work. Each comes from its own company, with its own type and layout, and a 3D picture that carries the message. Headlines and numbers are real text, so they still read when an email app hides pictures. `node scripts/letters.mjs` saves every picture in `emails/` as a looping GIF and as a JPG still, 704 x 464. Use the still for Outlook, which often shows only the first frame.
+
+`gui/mail.js` has twelve warmer ones, drawn in 2D. `node scripts/gifs.mjs` saves those as GIFs, 704 x 428. Both scripts take names to redo only some, and need Python with Pillow. Every GIF starts on a frame that works by itself.
 
 ## Add a kind
 
