@@ -1,0 +1,7 @@
+/* Shared parts of the newer cards */
+.in .hitb{position:absolute;padding:0;background:none;border-radius:18px;z-index:2}
+.in .rg{position:absolute;left:18px;bottom:12px;width:344px;z-index:3;--tr:linear-gradient(var(--rc,#0b0f1c) 0 0) 0/calc(17px + var(--k,0)*(100% - 34px)) 100% no-repeat,var(--rb,#0b0f1c26)}
+.chips{position:absolute;left:18px;right:18px;bottom:18px;display:flex;gap:7px;z-index:3}.chips button{flex:1;min-height:46px;padding:6px 8px;border-radius:23px;background:var(--cb,#ffffff38);color:inherit;font-weight:600;font-size:15px;line-height:1.1;transition:background .25s,color .25s,scale .4s var(--sp)}.chips button:active{scale:.94}.chips [aria-pressed=true]{background:var(--ca,#0b0f1c);color:var(--ct,#fff)}
+.lbs{position:absolute;left:24px;right:24px;bottom:62px;display:flex;justify-content:space-between;font-size:15px;font-weight:500;z-index:3;pointer-events:none}
+.pm{display:flex;gap:8px}.pm button{width:50px;height:50px;border-radius:50%;background:#0b0f1c;color:#fff;font-size:26px;line-height:1;font-weight:500;padding:0 0 3px;transition:scale .4s var(--sp)}.pm button:active{scale:.9}
+.in .foot b.fa{transition:color .3s}
