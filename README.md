@@ -119,6 +119,56 @@ The assistant works out the **kind** of question, not the exact words, and each 
 | Bring back someone who left | A dog waiting at the door | `gui/mail.js` |
 | Ask people what they think | One face that changes with the stars | `gui/mail.js` |
 | Announce something new | A rocket, from under a cloth to lift-off | `gui/mail.js` |
+| How long do I cook it? | A cut egg whose yolk sets as you slide the minutes | `gui/solid1.js` |
+| How much do I need to make? | A 3D cake that grows a tier for more guests | `gui/solid1.js` |
+| Show me the next move | A 3D cube that solves itself, move by move | `gui/solid1.js` |
+| What is it worth today? | 3D gold bars that stack up by the gram | `gui/solid1.js` |
+| Is this safe enough? | A 3D safe that swings open for weak passwords | `gui/solid1.js` |
+| Am I doing it right? | A 3D tooth you scrub clean | `gui/solid2.js` |
+| Is this normal? | A 3D heart that jogs with your pulse | `gui/solid2.js` |
+| Can I have another one? | A mug with a window, and someone floating on your caffeine | `gui/solid2.js` |
+| What’s the best move? | A 3D chess board that plays the winning move | `gui/solid2.js` |
+| Where do I get it from? | A 3D helix that shuffles two parents | `gui/solid2.js` |
+| Which colour should I pick? | A 3D bedroom and a roller | `gui/solid2.js` |
+| How long will the money last? | A 3D runway as long as your money lasts | `gui/solid2.js` |
+| Will it snow there? | A snow globe you can shake | `gui/solid2.js` |
+| Is it ready yet? | A 3D mango that ripens by the day | `gui/solid3.js` |
+| What are the chances? | Two 3D dice and a tally of every roll | `gui/solid3.js` |
+| How do I put it together? | A 3D bookshelf that builds itself in six steps | `gui/solid3.js` |
+| Make some music for me | A 3D pad grid that plays a beat | `gui/solid3.js` |
+| What are we running out of? | A 3D warehouse with the empty spots marked | `gui/solid3.js` |
+| Where should I sit? | A 3D plane cabin, and someone who tries the seat | `gui/solid3.js` |
+| What if that really happened? | A black hole that bends light, and stretches you | `gui/waves.js` |
+| When is it safe to go in? | A beach from above, with a real tide | `gui/waves.js` |
+| Can I go outside today? | Smoke over Delhi you can wave away | `gui/waves.js` |
+| Give me five quiet minutes | A pond with koi and ripples | `gui/waves.js` |
+| Why does it run out so fast? | A phone full of liquid, and the apps drinking it | `gui/waves.js` |
+| Do I need to get this checked? | An eye chart and glasses you move over it | `gui/waves.js` |
+| Did I break something? | An X-ray plate you slide over a hand | `gui/waves.js` |
+| How far down does it go? | A submarine ride to the bottom of the ocean | `gui/waves.js` |
+| Why is it weak in that room? | A floor plan lit by the signal, with a router you drag | `gui/waves.js` |
+| How loud is too loud? | Sand on a plate that dances to the sound | `gui/waves.js` |
+| How strong was that? | A 3D city on shaking ground | `gui/waves.js` |
+| Why is there no space left? | A phone stuffed with tumbling apps and videos | `gui/toys.js` |
+| How long have I got? | An hourglass with real sand | `gui/toys.js` |
+| Will this suit me? | Hair that swings, and falls when it’s cut | `gui/toys.js` |
+| Is the weather right for it? | A kite on a string, in the wind you set | `gui/toys.js` |
+| Where are we losing people? | Marbles, three funnels and the leaks between them | `gui/toys.js` |
+| What does everyone want? | Three jars filling with faces | `gui/toys.js` |
+| How do I make this shot? | A carrom board you can play | `gui/toys.js` |
+| When is their big day? | A balloon for each day, all poppable | `gui/toys.js` |
+| Am I covered for this? | An umbrella, and what bounces off it | `gui/toys.js` |
+| Clean this up for me | A vacuum that eats newsletters and leaves people | `gui/toys2.js` |
+| What should I wear? | A kurta of real cloth on a hanger | `gui/toys2.js` |
+| Show me how, slowly | A tie that ties itself as you slide | `gui/toys2.js` |
+| Can I trust this? | A torch that lights up the warning signs | `gui/toys2.js` |
+| What will it be worth later? | A ₹100 note that shrinks, and a plate of samosas | `gui/toys2.js` |
+| Who would win? | Five lanes, from a cheetah to a tortoise | `gui/toys2.js` |
+| Which line do I take? | A metro map that draws your route | `gui/toys2.js` |
+| How much should I ask for? | A stall, a price and the queue that reacts | `gui/toys2.js` |
+| Say sorry to our customers | A robot mopping up what went wrong | `gui/mail.js` |
+| Write our newsletter | A paper round past your door | `gui/mail.js` |
+| Ask them to bring a friend | A very good high five | `gui/mail.js` |
 
 ## Every reply follows the same order
 
@@ -133,14 +183,16 @@ The moving wall at the top picks 60 cards from `posters/` by itself. The dock at
 
 ## Email illustrations
 
-`emails/` has the nine illustrations as looping GIFs, 704 x 428. `node scripts/gifs.mjs` makes them again (add names to redo only some) from `ART` in `gui/mail.js` (needs Python with Pillow). Some mail apps only show the first frame, so each GIF starts on a frame that works as a still.
+`emails/` has the twelve illustrations as looping GIFs, 704 x 428. `node scripts/gifs.mjs` makes them again (add names to redo only some) from `ART` in `gui/mail.js` (needs Python with Pillow). Some mail apps only show the first frame, so each GIF starts on a frame that works as a still.
 
 ## Add a kind
+
+`gui/solid.js` draws real 3D: describe the shapes and colours in GLSL, and it adds the light, shadows, gloss and camera. On a slow machine it draws fewer 3D frames so the page stays smooth.
 
 Call `gui({...})` in a file under `gui/`: `type`, `when`, `h` (card height on a 380 wide stage), `bg`, `ink`, `amb` (page colour behind it), `think`, `hint`, `cue`, `qs` (`[question, sentence, data]`) and `draw(root, data)`. `gui/kit.js` has shared helpers for characters, shapes, sliders and buttons. Then add its id to `ORDER` and to a part in `WORLDS` in `app.js`, its file to `index.html`, a waiting time to `WAIT` in `scripts/shots.mjs`, and save its picture as `posters/<id>.webp`.
 
 ## Screenshots
 
-`npm run shots` saves every chat to `screenshots/`. Add ids to redo only some: `node scripts/shots.mjs sky globe`.
+`npm run shots` uses your real graphics chip through headless Chrome (`GPU=0` for the software one). It saves every chat to `screenshots/`. Add ids to redo only some: `node scripts/shots.mjs sky globe`.
 
 Land shapes come from Natural Earth (public domain).
