@@ -15,12 +15,13 @@ const spring=(v=0,k=170,c=22)=>({v,to:v,s:0,step(dt){for(let i=0;i<2;i++){this.s
 
 // One animation loop. Each card only runs while it is on screen, and its clock starts when it is first seen.
 const live=new Map(),seen=new IntersectionObserver(es=>es.forEach(e=>{const l=live.get(e.target);if(l){l.on=e.isIntersecting;if(l.on)e.target.classList.add('on')}}),{rootMargin:'-60px 0px'});
-function tick(root,f=()=>{}){live.set(root,{f,on:false,t:still?60:0});seen.observe(root);f(still?60:0,0)}
+// With reduced motion a card settles, then stands still until you touch it. Real countdowns keep counting.
+function tick(root,f=()=>{}){const l={f,on:false,t:still?60:0,calm:0,clock:/\b(timer|burn|pond|baby|stretch)\b/.test(root.className)};live.set(root,l);if(still)for(const n of['pointerdown','pointermove','click','input'])root.addEventListener(n,e=>{if(n!=='pointermove'||e.buttons)l.calm=0},true);seen.observe(root);f(still?60:0,0)}
 // Shaders drop to a lower resolution on slow machines, so motion stays smooth.
 let last=0,Q=1,slow=17;
 requestAnimationFrame(function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   slow=lerp(slow,dt*1000,.05);if(slow>24&&Q>.45&&now>2500){Q*=.8;slow=17}
-  for(const[r,l]of live){if(!r.isConnected){live.delete(r);seen.unobserve(r)}else if(l.on){if(!still)l.t+=dt;try{l.f(l.t,dt)}catch(e){live.delete(r);console.error(e)}}}
+  for(const[r,l]of live){if(!r.isConnected){live.delete(r);seen.unobserve(r)}else if(l.on){if(!still)l.t+=dt;else if((l.calm+=dt)>2&&!l.clock)continue;try{l.f(l.t,dt)}catch(e){live.delete(r);console.error(e)}}}
   requestAnimationFrame(loop)});
 
 // Every card is laid out on a stage 380 wide and scaled to fit.
