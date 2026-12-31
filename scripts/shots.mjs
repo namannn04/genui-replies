@@ -9,7 +9,10 @@ const first=await open(),jobs=(await first.evaluate(()=>GUIS.flatMap(g=>g.qs.map
 const WAIT={water:2600,run:6200,meds:2000,stretch:2400,cook:3600,power:3000,wash:3200,room:3000,parcel:5200,chord:2600,stars:3600,popup:3400,split:3000,plane:9800,gift:3000,abm:2500,unpaid:3300,onboard:6600,nurture:9000,plg:3900,party:2600,taste:5200,hold:2650,after:2900,sched:3600,near:5200,bulk:6500,tall:5200,save:3000,time:3000,inv:3600,rcpt:4200,clause:2600,sign:3600,xls:5200,bars:3200,gantt:3400,zones:2600,meet:2600,tone:4200,deck:2700,who:3600,drum:5200,trip:4600,cab:4500,globe:3900,breathe:4600,sleep:3200,lamp:2600,day:3200,
   port:6300,drop:2700,cash:3200,cart:3200,
   train:3600,pack:3400,fuel:2600,park:1500,fare:2800,papers:3000,
-  quiz:900,exam:3600,choc:2600,moon:3000,gram:3300,cafe:900,algebra:1500};
+  quiz:900,exam:3600,choc:2600,moon:3000,gram:3300,cafe:900,algebra:1500,
+  baby:1500,tale:1800,dog:1500,leaf:2400,chore:2000,leak:1400,bins:1500,diya:3200,
+  thali:2600,blood:2600,burn:2600,streak:2600,lift:2400,
+  dome:3200,cans:3000,wait:1200,wake:2600,hire:2600,server:1300,bug:1800,posts:2600};
 await Promise.all([first,...await Promise.all([1,2,3].map(open))].map(async p=>{for(let j;j=jobs.shift();){const[id,i]=j;
   await p.evaluate(([id,i])=>{const c=chat(GUIS.find(g=>g.id===id),i);c.style.width='412px';document.body.replaceChildren(c);document.documentElement.style.background=document.body.style.background='transparent'},[id,i]);
   await p.waitForTimeout(WAIT[id]||2400);
