@@ -9,7 +9,7 @@ function answer(q){
 
 // Nine groups in two sets: what the assistant does, and where in your day it helps. Each group has smaller parts to filter by.
 const WORLDS=[
-  {id:'answers',n:'Answers',c:'#8fc7ff',h:'Answers you can play with',p:'The things you’d ask any chatbot. You get something to move, not a paragraph to read.',s:[['The world',['tall','time','sky','inside','stars','globe','stack']],['Big questions',['hole','deep','quake','race','dna','loud']],['Learning',['quiz','moon','choc','algebra','exam','gram','cafe','say','chord']]],
+  {id:'answers',n:'Answers',c:'#8fc7ff',h:'Answers you can play with',p:'The things you’d ask any chatbot. You get something to move, not a paragraph to read.',s:[['Big questions',['hole','deep','quake','race','dna','loud']],['The world',['tall','time','sky','inside','stars','globe','stack']],['Learning',['quiz','moon','choc','algebra','exam','gram','cafe','say','chord']]],
    i:'<rect x="6" y="20" width="6" height="14" rx="2"/><rect x="15" y="13" width="6" height="21" rx="2"/><rect x="24" y="7" width="6" height="27" rx="2"/>'},
   {id:'actions',n:'Actions',c:'#ffcf4d',h:'It does the work for you',p:'Reminders, repeating jobs, chains that start by themselves, and a question back when it needs one.',s:[['By itself',['after','sched','dome','near','bulk','wait']],['Right now',['inbox','cans','timer','wake','sands','day','lamp']],['Asks you first',['party','poll','hold','gift','taste','drum']]],
    i:'<rect x="6" y="9" width="6" height="25" rx="2"/><rect x="17" y="9" width="6" height="25" rx="2"/><rect x="28" y="9" width="6" height="25" rx="2"/>'},
