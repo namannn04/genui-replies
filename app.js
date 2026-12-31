@@ -1,7 +1,7 @@
 {
 const by=id=>GUIS.find(g=>g.id===id);
 // The logic: read the kind of question, not the exact words. First match wins, so narrow kinds come first.
-const ORDER=['dome','cans','wait','wake','hire','server','bug','posts','thali','blood','burn','streak','lift','chore','leak','bins','diya','baby','tale','dog','leaf','quiz','exam','choc','moon','gram','cafe','algebra','train','pack','fuel','park','fare','papers','pig','drop','tug','cart','emi','tax','subs','port','cash','popup','parcel','gift','split','stretch','meds','run','room','cook','power','wash','chord','stars','plane','abm','unpaid','onboard','nurture','plg','after','near','save','sched','water','bulk','hold','party','taste','tall','time','tone','inv','rcpt','clause','sign','deck','xls','zones','meet','who','gantt','bars','say','breathe','timer','pass','lamp','trip','inside','orb','stack','cross','day','cab','globe','tiles','sleep','sky','drum'];
+const ORDER=['film','cric','photo','launch','invite','survey','winback','dome','cans','wait','wake','hire','server','bug','posts','thali','blood','burn','streak','lift','chore','leak','bins','diya','baby','tale','dog','leaf','quiz','exam','choc','moon','gram','cafe','algebra','train','pack','fuel','park','fare','papers','pig','drop','tug','cart','emi','tax','subs','port','cash','popup','parcel','gift','split','stretch','meds','run','room','cook','power','wash','chord','stars','plane','abm','unpaid','onboard','nurture','plg','after','near','save','sched','water','bulk','hold','party','taste','tall','time','tone','inv','rcpt','clause','sign','deck','xls','zones','meet','who','gantt','bars','say','breathe','timer','pass','lamp','trip','inside','orb','stack','cross','day','cab','globe','tiles','sleep','sky','drum'];
 function route(q){for(const id of ORDER){const g=by(id);if(g.cue.test(q))return g}}
 function answer(q){
   for(const g of GUIS){const own=g.qs.find(x=>x[0].toLowerCase()===q.toLowerCase());if(own)return{g,c:own}}
@@ -13,7 +13,7 @@ const WORLDS=[
    i:'<rect x="6" y="20" width="6" height="14" rx="2"/><rect x="15" y="13" width="6" height="21" rx="2"/><rect x="24" y="7" width="6" height="27" rx="2"/>'},
   {id:'actions',n:'Actions',c:'#ffcf4d',h:'It does the work for you',p:'Reminders, repeating jobs, chains that start by themselves, and a question back when it needs one.',s:[['By itself',['after','sched','dome','near','bulk','wait']],['Right now',['cans','timer','wake','day','lamp']],['Asks you first',['party','hold','gift','taste','drum']]],
    i:'<rect x="6" y="9" width="6" height="25" rx="2"/><rect x="17" y="9" width="6" height="25" rx="2"/><rect x="28" y="9" width="6" height="25" rx="2"/>'},
-  {id:'emails',n:'Emails',c:'#86dcae',h:'Emails that move',p:'Campaigns, payment reminders, welcomes and follow-ups, each with its own illustration.',s:[['Getting paid',['unpaid','plg']],['Welcome and follow up',['onboard','nurture']],['Big news',['abm']]],
+  {id:'emails',n:'Emails',c:'#86dcae',h:'Emails that move',p:'Campaigns, payment reminders, welcomes and follow-ups, each with its own illustration.',s:[['Getting paid',['unpaid','plg','winback']],['Welcome and follow up',['onboard','nurture','survey']],['Big news',['launch','invite','abm']]],
    i:'<rect x="4" y="10" width="32" height="23" rx="4"/><path class="k fl" d="M6 12l14 11 14-11"/>'},
   {id:'work',n:'Work',c:'#c9b8ff',h:'The office part of the day',p:'Invoices, contracts, sheets, plans and the people you work with.',cut:true,s:[['Paperwork',['inv','clause','rcpt','sign','xls']],['People',['who','hire','tone','meet','zones']],['Projects',['bars','posts','gantt','server','deck','bug']]],
    i:'<path d="M9 4h15l8 8v20q0 4-4 4H9q-4 0-4-4V8q0-4 4-4z"/><path class="k" d="M12 17h15M12 23h15M12 29h8"/>'},
@@ -25,7 +25,7 @@ const WORLDS=[
    i:'<path d="M3 20L20 5l17 15h-5v15H8V20z"/><rect class="dr" x="16" y="23" width="8" height="12" rx="1"/>'},
   {id:'travel',n:'Travel',c:'#7fdcd6',h:'On the way there',p:'Bags, tickets, trains, and whether you’ll make it on time.',s:[['Getting there',['train','fuel','cab','park']],['Before you go',['pack','fare','papers','trip','pass']]],
    i:'<path d="M9 13h22q5 0 5 5v12q0 5-5 5H9q-5 0-5-5V18q0-5 5-5z"/><path class="hd" d="M14 13V9q0-3 3-3h6q3 0 3 3v4" style="fill:none;stroke:currentColor;stroke-width:3.500"/><path class="k" d="M12 14v20M28 14v20"/>'},
-  {id:'free',n:'Free time',c:'#9fe07a',h:'After six in the evening',p:'Music, games, paper planes, and the people you spend it with.',s:[['Tonight',['orb']],['Make something',['popup','plane']]],
+  {id:'free',n:'Free time',c:'#9fe07a',h:'After six in the evening',p:'Music, games, paper planes, and the people you spend it with.',s:[['Tonight',['film','cric','orb']],['Make something',['photo','popup','plane']]],
    i:'<path class="pz" d="M4 21L37 5 26 35l-7-10z"/><path class="k" d="M19 25L35 7"/>'}];
 WORLDS.forEach(w=>w.g=w.s.flatMap(p=>p[1]));const ALL=WORLDS.flatMap(w=>w.g);
 
@@ -51,7 +51,7 @@ $$('button',dock).forEach((b,i)=>b.onclick=()=>world(i,true));new ResizeObserver
 // Icons grow as the pointer comes near.
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!still){dock.onpointermove=e=>$$('button>i',dock).forEach(i=>{const r=i.parentElement.getBoundingClientRect(),d=Math.abs(e.clientX-r.x-28);i.style.scale=1+.42*Math.exp(-d*d/4200)});dock.onpointerleave=()=>$$('button>i',dock).forEach(i=>i.style.scale='')}
 let lw=0;new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;lay()}}).observe(document.body);
-$('#art .arts').innerHTML=['unpaid','abm','plg','onboard','nurture'].map(id=>`<figure><img src="emails/${id}.gif" width="704" height="428" loading="lazy" alt="${esc(by(id).type)}"><figcaption><b>${esc(by(id).type)}</b><a href="emails/${id}.gif" download>Download GIF</a></figcaption></figure>`).join('');
+$('#art .arts').innerHTML=['unpaid','launch','winback','abm','plg','invite','onboard','survey','nurture'].map(id=>`<figure><img src="emails/${id}.gif" width="704" height="428" loading="lazy" alt="${esc(by(id).type)}"><figcaption><b>${esc(by(id).type)}</b><a href="emails/${id}.gif" download>Download GIF</a></figcaption></figure>`).join('');
 {const h=location.hash.slice(1),k=WORLDS.findIndex(w=>w.id===h),j=WORLDS.findIndex(w=>w.g.includes(h));world(k>=0?k:Math.max(0,j),k>=0)}
 addEventListener('hashchange',()=>{const k=WORLDS.findIndex(w=>w.id===location.hash.slice(1));if(k>=0)world(k,true)});
 
