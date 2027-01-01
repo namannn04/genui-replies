@@ -112,7 +112,7 @@ void main(){vec2 p=gl_FragCoord.xy/R.x;vec3 c=bl(p,b1);float px=1.5/R.x;for(int 
 
 /* Move the plate, see the bones */
 gui({id:'xray',type:'Did I break something?',when:'Falls, sprains, sports injuries',h:492,bg:'#ffd9c9',ink:'#4a1f1a',amb:'#ffe2d6',think:'Warming up the X-ray',hint:'Drag the plate over the hand',
-cue:/\b(break my|x.?ray|broke(n)?( my)?|fractur\w*|bones?|ct scan|mri)\b/i,
+cue:/^(?!.*\b(customer|export|site|app|link|code)\b).*\b(break my|x.?ray|broke(n)?( my)?|fractur\w*|bones?|ct scan|mri)\b/i,
 qs:[['Did I break my finger?','It looks like a small crack in the ring finger. A doctor should see this today.',{c:1}],['What does this X-ray show?','All 27 bones look fine. It’s a sprain, so rest it for a week.',{c:0}]],
 draw(root,d){
   const x=stage(root,492),[num,sub]=top(root,d.c?'One crack':'No break',d.c?'in the ring finger':'just a sprain'),[fa,fb]=foot(root,d.c?'Don’t bend it':'Ice, 15 minutes',d.c?'Tape it to the next finger for now':'Three times a day'),X=sp(110,110,60,12),Y=sp(330,330,60,12);let mine=false;const mk=()=>{const[c,g]=pan(760,984);g.scale(2,2);return[c,g]},[sk,a]=mk(),[bo2,b]=mk();
