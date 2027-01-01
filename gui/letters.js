@@ -1,16 +1,16 @@
 // Emails for work. Each comes from its own company, with its own type and layout, and the picture carries the message:
 // a ring that closes as a contract runs out, a cable that untangles, a keystone that joins two people.
 // The headline and the numbers are real text, so they still read when an email app hides pictures.
-const PRO={},PW=352,PH=232;
+const PRO={},PW=352,PH=232;let letter,lp;
 {
 const{sp,st,mix}=K;
-const letter=o=>{PRO[o.id]=o;gui({mail:1,h:556,ink:'#101218',when:'Work emails',bg:o.bg,...o,draw(root,d){
+letter=o=>{PRO[o.id]=o;gui({mail:1,h:556,ink:'#101218',when:'Work emails',bg:o.bg,...o,draw(root,d){
   const S=o.S(d),n=S.length;html(root,`<div class="let f-${o.font} v-${o.lay}${o.range?' sh':''}" style="--a:${o.acc};--on:${o.on||'#fff'};--ti:${o.ti||'#fff'}"><div class="hd"><b></b><span></span></div><div class="ar"><canvas width="${PW*2}" height="${PH*2}"></canvas><em>${o.mark}</em>${o.lay==='a'?'<h4></h4>':''}</div><div class="bx">${o.lay==='a'?'':'<h4></h4>'}<p></p><dl></dl><u></u></div></div><div class="ct">${o.range?`<label><span><b class="dl2"></b><em class="cp"></em></span><input type="range" min="0" max="100" value="0" aria-label="${o.range}"></label>`:`<div class="tb">${S.map(s=>`<button>${esc(s[0])}</button>`).join('')}</div>`}</div>`);
   const cv=$('.let canvas',root),x=cv.getContext('2d');x.scale(2,2);x.lineCap=x.lineJoin='round';const u={...o.sc.u},tex=o.tex?.(d);if(tex)u.T=tex;const s3=solid(root,{...o.sc,u,x,w:PW,h:PH}),bt=$$('.tb button',root),inp=$('.ct input',root),v=sp(S[0][6],S[0][6],o.k||40,o.c||11);let i=-1,mine=false;
   const show=k=>{if(k===i)return;const first=i<0;i=k;const s=S[k];$('.hd b',root).textContent=s[1];$('.hd span',root).textContent=`${o.from} to ${d.who}`;$('h4',root).textContent=s[2];$('.bx p',root).textContent=s[3];$('dl',root).innerHTML=s[4].map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');$('u',root).textContent=s[5];bt.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));if(inp){$('.dl2',root).textContent=s[0];$('.cp',root).textContent=`Mail ${k+1} of ${n}`}if(!first&&!still)for(const e of[$('.hd',root),$('h4',root),$('.bx p',root),$('dl',root)])e.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:460,easing:'cubic-bezier(.16,1,.3,1)'})};
   const go=k=>{v.to=S[k][6];show(k)};bt.forEach((b,k)=>b.onclick=()=>{mine=true;go(k)});const sl=q=>{inp.value=q*100;inp.style.setProperty('--k',q);const f=q*(n-1),a=Math.min(n-2,Math.floor(f));v.to=lerp(S[a][6],S[a+1][6],f-a);show(Math.round(f))};if(inp){inp.oninput=()=>{mine=true;sl(inp.value/100)};sl(0)}else go(0);
   tick(root,(t,dt)=>{if(!mine){const e=o.end??n-1;if(inp)sl(still?e/(n-1):smooth((t-.8)/(1.5*e+.6))*e/(n-1));else go(still?e:clamp(Math.floor((t-.3)/2.3),0,e))}const s=st(v,dt);o.move(u,t,s,s3);s3.draw(t,dt);o.over?.(x,t,s,s3,d)})}})};
-const lp=(t,k=1,p=0)=>Math.sin(TAU*(t/4*k)+p);// everything repeats every four seconds, so it can also be a GIF
+lp=(t,k=1,p=0)=>Math.sin(TAU*(t/4*k)+p);// everything repeats every four seconds, so it can also be a GIF
 
 /* The results, cut in stone */
 letter({id:'quarter',type:'Send the results to investors',bg:'linear-gradient(#d6ddd8,#aebbb3)',amb:'#cfd9d2',think:'Checking the numbers twice',hint:'Pick a quarter',mark:'Halden',from:'Halden Capital',font:'s',lay:'a',acc:'#12352b',ti:'#f3ecd9',end:3,
