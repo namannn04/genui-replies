@@ -181,6 +181,18 @@ The assistant works out the **kind** of question, not the exact words, and each 
 | Confirm that they’ve paid | A coin that lands and settles | `gui/letters.js` |
 | Look back on the year together | A year in layers of paper | `gui/letters.js` |
 | Introduce two people | An arch and its keystone | `gui/letters.js` |
+| Tell them the price is going up | A balance with the price on one side | `gui/letters2.js` |
+| Warn them about planned downtime | A clock with the two hours painted on it | `gui/letters2.js` |
+| Tell them it’s fixed | A switch that goes from red to green | `gui/letters2.js` |
+| Remind them what they left behind | A packed bag, waiting | `gui/letters2.js` |
+| Let a few people in first | A numbered key on a cushion | `gui/letters2.js` |
+| Say what the extra work costs | A tower, and the block they want to add | `gui/letters2.js` |
+| Start the project off | A compass whose needle settles | `gui/letters2.js` |
+| Tell everyone we’ve moved | A front door with the light on inside | `gui/letters2.js` |
+| Ask for the missing papers | A box of folders with two gaps | `gui/letters2.js` |
+| Thank someone properly | A gold cup | `gui/letters2.js` |
+| Say no to a candidate, kindly | A book with their page marked | `gui/letters2.js` |
+| Hand your work to someone | A cradle that passes the swing along | `gui/letters2.js` |
 
 ## Every reply follows the same order
 
@@ -195,7 +207,7 @@ The moving wall at the top picks 60 cards from `posters/` by itself. The dock at
 
 ## Email pictures
 
-`gui/letters.js` has twelve emails for work. Each comes from its own company, with its own type and layout, and a 3D picture that carries the message. Headlines and numbers are real text, so they still read when an email app hides pictures. `node scripts/letters.mjs` saves every picture in `emails/` as a looping GIF and as a JPG still, 704 x 464. Use the still for Outlook, which often shows only the first frame.
+`gui/letters.js` and `gui/letters2.js` have 24 emails for work. Each comes from its own company, with its own type and layout, and a 3D picture that carries the message. Headlines and numbers are real text, so they still read when an email app hides pictures. `node scripts/letters.mjs` saves every picture in `emails/` as a looping GIF and as a JPG still, 704 x 464. Use the still for Outlook, which often shows only the first frame.
 
 `gui/mail.js` has twelve warmer ones, drawn in 2D. `node scripts/gifs.mjs` saves those as GIFs, 704 x 428. Both scripts take names to redo only some, and need Python with Pillow. Every GIF starts on a frame that works by itself.
 
@@ -204,6 +216,10 @@ The moving wall at the top picks 60 cards from `posters/` by itself. The dock at
 `gui/solid.js` draws real 3D: describe the shapes and colours in GLSL, and it adds the light, shadows, gloss and camera. On a slow machine it draws fewer 3D frames so the page stays smooth.
 
 Call `gui({...})` in a file under `gui/`: `type`, `when`, `h` (card height on a 380 wide stage), `bg`, `ink`, `amb` (page colour behind it), `think`, `hint`, `cue`, `qs` (`[question, sentence, data]`) and `draw(root, data)`. `gui/kit.js` has shared helpers for characters, shapes, sliders and buttons. Then add its id to `ORDER` and to a part in `WORLDS` in `app.js`, its file to `index.html`, a waiting time to `WAIT` in `scripts/shots.mjs`, and save its picture as `posters/<id>.webp`.
+
+## Checks
+
+`node scripts/check.mjs route` asks every sample question in other words and makes sure the right reply opens. The same script can press every control (`touch`), test reduced motion (`calm`), measure speed at several window sizes (`size`) and take pictures (`look`). Add `URL=https://...` to check a live site.
 
 ## Screenshots
 
