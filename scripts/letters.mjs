@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 const root=new URL('..',import.meta.url),N=44,only=process.argv.slice(2);
 // from one state of the picture to another, and back
-const JOBS={quarter:[0,3],desk:[0,1],renew:[1,0],secure:[0,1],recap:[1,0],offer:[0,0],webin:[1,1],patch:[2,0],untie:[0,1],paid:[0,0],rings:[.12,1],arch:[0,1]};
+const JOBS={quarter:[0,3],desk:[0,1],renew:[1,0],secure:[0,1],recap:[1,0],offer:[0,0],webin:[1,1],patch:[2,0],untie:[0,1],paid:[0,0],rings:[.12,1],arch:[0,1],price:[0,1],maint:[0,2],ticket:[0,2],bag:[0,2],early:[0,1],scope:[0,1],kick:[0,2],moved:[0,2],docs:[0,2],award:[0,0],page:[0,2],relay:[0,0]};
 const b=await chromium.launch(process.env.GPU==='0'?{channel:'chrome'}:{channel:'chrome',headless:false,ignoreDefaultArgs:['--headless','--disable-gpu'],args:'--headless=new --ignore-gpu-blocklist --disable-gpu-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --ozone-platform=x11 --disable-vulkan-surface'.split(' ')});
 const p=await b.newPage();p.on('pageerror',e=>{console.error(e.message);process.exitCode=1});await p.addInitScript(()=>{window.HQ=true});await p.goto(new URL('index.html',root).href);await p.waitForTimeout(1800);await p.evaluate(()=>{document.body.replaceChildren();return document.fonts.ready});
 for(const[id,[from,to]]of Object.entries(JOBS)){if(only.length&&!only.includes(id))continue;const dir=await mkdtemp(join(tmpdir(),'let-'));
